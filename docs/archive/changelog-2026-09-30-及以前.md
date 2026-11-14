@@ -12,8 +12,8 @@
 
 ### 工程
 
-- 新增 `scripts/check-content-consistency.mjs` 接入 `npm test`，校验双源字段、公众号域名、图片存在、跨库 slug。
-- build 脚本改为 `astro build` 前清 `public/pagefind`，本地 Pagefind 分片由 132 降至 33。
+- 新增 `scripts/check-content-consistency.mjs` 接入 `npm test`，校验双源字段、公众号域名、图片存在、跨库 slug；不断言 cover 对称（两侧前缀规则不同）。
+- build 脚本改为 `astro build` 前清 `public/pagefind`（末尾再清无效，`astro build` 会先把 `public/` 拷进 `dist`），本地分片由 132 降至 33。
 - `check-public-output.mjs` 删除三处写死的 `cordis-context-ledger`，改为归档页覆盖 `posts.ts` 全部 href。
 
 ### 文档
