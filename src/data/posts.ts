@@ -16,6 +16,21 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    issue: 98,
+    title: "AI 替医生写病历，这笔账医院算得平吗？",
+    href: "/articles/medical-ai-scribe-roi/",
+    date: "2026-11-25",
+    publishAt: "2026-11-25T20:14:00+08:00",
+    category: "AI 与工程",
+    categorySlug: "ai-engineering",
+    collection: "医疗 AI",
+    collectionSlug: "medical-ai",
+    tags: ["AI", "医疗AI", "病历生成", "ROI"],
+    description: "生成病历有多快，回答不了医院为什么付钱。拆解净时间、质量风险与现金成本三笔账，看医疗文书 AI 为何必须从单点工具走向全流程智能体。",
+    cover: "/images/098-signoff-gate-cover.webp",
+    wechat: "https://mp.weixin.qq.com/s/bPtn2Gqg7eLIDTTULTUabg",
+  },
+  {
     issue: 92,
     title: "医疗大模型扎堆进院，为什么落地的全在写病历？",
     href: "/articles/hospital-agent-ready/",

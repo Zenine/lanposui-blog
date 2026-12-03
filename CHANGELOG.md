@@ -2,6 +2,10 @@
 
 2026-09-30 及以前的记录见 [docs/archive/changelog-2026-09-30-及以前.md](docs/archive/changelog-2026-09-30-及以前.md)。
 
+## 2026-12-03
+
+- 同步第 098 期正文、双源元数据与两张 WebP 图，路径 `articles/medical-ai-scribe-roi/`，公众号发送 2026-11-25 20:14。
+
 ## 2026-11-12
 
 - 同步第 092 期正文、双源元数据与两张图，路径 `articles/hospital-agent-ready/`，公众号发送 2026-11-09 20:10。
