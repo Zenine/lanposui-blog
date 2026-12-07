@@ -2,6 +2,8 @@
 
 ## 搜索引擎提交（需本人登录）
 
+- [ ] 090 搜索引擎提交：部署后确认 sitemap 包含 `/articles/hospital-ai-billing-quality/`，在 Search Console 请求编入索引。验证：网址检查显示已编入索引。
+
 - [ ] 098 搜索引擎提交：2026-12-03 已推送且 sitemap 含新 URL。下一步：Search Console 刷新 sitemap，请求 `https://zenine.github.io/lanposui-blog/articles/medical-ai-scribe-roi/` 编入索引；Bing 已启用则同步提交 sitemap。验证：网址检查显示已编入索引。
 - [ ] 092 搜索引擎提交：2026-11-12 已部署且 sitemap 含新 URL。下一步：Search Console 刷新 sitemap，请求 `https://zenine.github.io/lanposui-blog/articles/hospital-agent-ready/` 编入索引；Bing 已启用则同步提交 sitemap。验证：网址检查显示已编入索引。
 - [ ] 115 搜索收录跟踪：2026-11-05 已请求编入索引并补交 `sitemap-0.xml`，后台仍显示“无法抓取”（线上 XML 返回 200 且含新文章）。下一步：复查抓取状态。验证：Search Console 显示 sitemap 抓取成功、文章已编入索引。

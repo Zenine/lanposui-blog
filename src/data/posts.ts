@@ -16,6 +16,21 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    issue: 90,
+    title: "大厂绕开医保之后，留在院内算账的 AI 在做什么？",
+    href: "/articles/hospital-ai-billing-quality/",
+    date: "2026-12-07",
+    publishAt: "2026-12-07T08:40:00+08:00",
+    category: "AI 与工程",
+    categorySlug: "ai-engineering",
+    collection: "医疗 AI",
+    collectionSlug: "medical-ai",
+    description: "大厂绕开医保走向院外，留在院内帮病案室和医保办算账的 AI 到底在做什么？拆解规则引擎与大模型的分工、DRG 3.0 带来的持续续费逻辑，以及算对账与高编高套的合规红线。",
+    tags: ["AI", "医疗AI", "DRG", "DIP", "病案质控"],
+    cover: "/images/090-drg3-hospital-billing-ai-cover.webp",
+    wechat: "https://mp.weixin.qq.com/s/8U7M6_IRUusF04xP1pleRQ",
+  },
+  {
     issue: 98,
     title: "AI 替医生写病历，这笔账医院算得平吗？",
     href: "/articles/medical-ai-scribe-roi/",
