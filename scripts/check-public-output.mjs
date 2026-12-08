@@ -207,9 +207,10 @@ const homeIndexHrefs = [...homeArticleIndex.matchAll(/<li[^>]+data-publish-at="\
   .map(match => match[1]);
 assertExcludes(homeArticleIndex, `href="${homeFeatureHref}"`, "home article index");
 
-// 灯箱与代码块复制按钮样式
+// 灯箱、代码块复制按钮与标题锚点图标尺寸样式
 assertMatches(cssBundle, /lightbox/, "css bundle lightbox");
 assertMatches(cssBundle, /copy-code/, "css bundle copy button");
+assertMatches(cssBundle, /\.anchor-icon[^{]*\{[^}]*width:/, "css bundle heading anchor icon size");
 
 // 归档页:按年份分组 + 封面缩略图
 const archive = readFileSync(join(root, "dist", "articles", "index.html"), "utf8");

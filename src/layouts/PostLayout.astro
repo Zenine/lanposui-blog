@@ -409,14 +409,20 @@ const breadcrumbLd = currentPost
   }
 
   .prose :global(.heading-anchor) {
-    margin-left: 0.45rem;
+    display: inline-flex;
+    align-items: center;
+    margin-left: 0.42em;
     color: var(--blue);
-    font-family: var(--mono);
-    font-size: 0.76em;
-    font-weight: 600;
     text-decoration: none;
     opacity: 0;
     transition: opacity 150ms ease;
+  }
+
+  .prose :global(.anchor-icon) {
+    display: inline-block;
+    width: 1.05em;
+    height: 0.53em;
+    vertical-align: -0.05em;
   }
 
   .prose :global(h2:hover .heading-anchor),
@@ -502,6 +508,15 @@ const breadcrumbLd = currentPost
     box-shadow: var(--shadow-header);
   }
 
+  .prose :global(figcaption) {
+    margin-top: -1.4rem;
+    margin-bottom: 2rem;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    text-align: center;
+  }
+
   .prose :global(hr) {
     margin: 2.8rem auto;
     border: 0;
@@ -527,6 +542,15 @@ const breadcrumbLd = currentPost
     color: var(--code-ink);
     font-size: 0.88rem;
     line-height: 1.72;
+  }
+
+  .prose :global(pre.astro-code) {
+    background-color: var(--code-bg) !important;
+  }
+
+  .prose :global(pre.astro-code),
+  .prose :global(pre.astro-code span) {
+    color: var(--shiki-dark) !important;
   }
 
   .prose :global(pre code) {
