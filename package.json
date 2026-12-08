@@ -17,7 +17,8 @@
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.3",
     "astro": "^7.1.6",
-    "pagefind": "^1.5.2"
+    "pagefind": "^1.5.2",
+    "remark-cjk-friendly": "^2.3.4"
   },
   "devDependencies": {
     "image-size": "^2.0.2",

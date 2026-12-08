@@ -243,13 +243,20 @@ const categoriesIndex = readFileSync(join(root, "dist", "categories", "index.htm
 assertIncludes(categoriesIndex, "/lanposui-blog/categories/ai-engineering/", "categories scheduled category");
 assertIncludes(categoriesIndex, "data-publish-at=", "categories scheduled publish metadata");
 
-// 文章页:目录、标题锚点、构建期 OG 图
+// 文章页:目录、标题锚点、构建期 OG 图，以及正文不得残留未解析的原始 ** 加粗标记
 for (const dir of articleDirs) {
   const article = readFileSync(join(root, "dist", "articles", dir.name, "index.html"), "utf8");
   assertIncludes(article, 'class="toc-list"', `article ${dir.name}`);
   assertIncludes(article, 'class="heading-anchor"', `article ${dir.name}`);
   assertIncludes(article, `/lanposui-blog/og/${dir.name}.png`, `article ${dir.name}`);
   readFileSync(join(root, "dist", "og", `${dir.name}.png`));
+  const proseMatch = article.match(/<div class="prose"[^>]*>([\s\S]*?)<\/div>\s*(?:<nav class="toc"|<\/div>)/);
+  if (proseMatch) {
+    const proseWithoutCode = proseMatch[1]
+      .replace(/<pre[\s\S]*?<\/pre>/g, "")
+      .replace(/<code[\s\S]*?<\/code>/g, "");
+    assertExcludes(proseWithoutCode, "**", `article ${dir.name} prose raw bold syntax`);
+  }
 }
 
 // OG 模板:右侧蓝弧应完整落在 1200px 画布内,避免社交卡片右缘裁切。

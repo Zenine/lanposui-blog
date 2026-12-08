@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { unified } from '@astrojs/markdown-remark';
+import remarkCjkFriendly from 'remark-cjk-friendly';
 import rehypeSlug from 'rehype-slug';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import { imageSize } from 'image-size';
@@ -66,6 +67,7 @@ export default defineConfig({
       },
     },
     processor: unified({
+      remarkPlugins: [remarkCjkFriendly],
       rehypePlugins: [
         rehypeLazyImages,
         rehypeSlug,
