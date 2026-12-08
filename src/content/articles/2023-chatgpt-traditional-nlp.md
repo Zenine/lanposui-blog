@@ -5,6 +5,7 @@ date: "2023-04-08"
 description: "ChatGPT 刚出现时，对传统 NLP、算法工程师和语言模型范式变化的一次早期记录。"
 issue: 20230408
 category: "AI 与工程"
+cover: "/lanposui-blog/images/archive/2023-chatgpt-traditional-nlp/cover.webp"
 wechat: "https://mp.weixin.qq.com/s/mv_QjtEXJZ_0EXMUokRobg"
 ---
 
@@ -16,7 +17,7 @@ wechat: "https://mp.weixin.qq.com/s/mv_QjtEXJZ_0EXMUokRobg"
 
 ## NLP 不存在了？
 
-## 恐慌，失业，失眠
+### 恐慌，失业，失眠
 
 在 ChatGPT 发布后一周，虽然圈子里吹了一星期，我并不以为意，毕竟 GPT3，T5 这种大模型都是用过的，只是比 Siri、某猫精灵、某爱同学好一点，但也只是好一点，虽然到处屠榜，但在使用上依然是「人工智障」。
 
@@ -28,7 +29,7 @@ wechat: "https://mp.weixin.qq.com/s/mv_QjtEXJZ_0EXMUokRobg"
 
 这时候作为一个 NLP 领域的算法工程师，我已经慌了，如果这段回复不是数据集内原来已经有的答案的话，那么 ChatGPT 就只能是发明了什么外星黑科技。未来任何跟文字(广义上可以用键盘打出来的东西)打交道的工作，都会受到波及。
 
-随着与 ChatGPT 多次的对话后，我有点慌了。NLP 不存在了，NLP 算法工程师也不存在了，或者说很多传统 NLP 的任务已经不存在了。不再需要单纯的算法专家去设计单个的 NLP 能力。我距离失业也仅仅是时间的问题了。
+随着与 ChatGPT 多次的对话后，我有点慌了。**NLP 不存在了**，NLP 算法工程师也不存在了，或者说很多传统 NLP 的任务已经不存在了。不再需要单纯的算法专家去设计单个的 NLP 能力。我距离失业也仅仅是时间的问题了。
 
 ![传统 NLP 与 ChatGPT 旧文配图 3](/lanposui-blog/images/archive/2023-chatgpt-traditional-nlp/image-003.webp)
 
@@ -46,15 +47,15 @@ GPT 家族参数量级(基于公开论文)
 
 ## NLP 不存在了。
 
-## 太棒了，我逐渐理解这一切了。
+### 太棒了，我逐渐理解这一切了。
 
 三个月，我得了新冠，阳了，躺平，除了放空什么事也做不了的时候，心态却开始逐渐平复。
 
 再读《Training language models to follow instructions with human feedback》(InstructGPT)，大模型 LLM 的《Emergent Abilities of Large Language Models》（涌现），《Chain-of-Thought Prompting Elicits Reasoning in Large Language Models》（思考链条 COT）（ps:这两篇很好读，一个公式都没有）之类描述大模型为什么效果好的文章后。
 
-在深度学习领域里，大部分结果都是效果好，但无法解释为什么效果好的这个「传统常规」路径，我也只能开始接受大力出奇迹这个结果。
+在深度学习领域里，大部分结果都是效果好，但无法解释为什么效果好的这个「传统常规」路径，我也只能开始接受**大力出奇迹**这个结果。
 
-我能怎么办呢，在深度学习上，效果就是一切，「机械飞升」也是人类未来进化的方向之一。与其欺骗自己，自怨自艾外，还有一条人机协同进化的新路线。
+我能怎么办呢，在深度学习上，效果就是一切，「机械飞升」也是人类未来进化的方向之一。与其欺骗自己，自怨自艾外，还有一条**人机协同进化**的新路线。
 
 除了关心 ChatGPT 后的技术及原理外，开始花时间如何去使用 ChatGPT。
 
@@ -74,7 +75,7 @@ GPT-4 发布了。
 
 ![传统 NLP 与 ChatGPT 旧文配图 6](/lanposui-blog/images/archive/2023-chatgpt-traditional-nlp/image-006.webp)
 
-后续的情节就像《三体》小说里描述的「技术爆炸」一样，时间以周为单位，一个个重磅更新发布了。
+后续的情节就像《三体》小说里描述的**「技术爆炸」**一样，时间以周为单位，一个个重磅更新发布了。
 
 Notion AI，midjonery V5，GPT-4 office，Copilot-X，GPT Plugin。
 
@@ -96,11 +97,11 @@ Notion AI，midjonery V5，GPT-4 office，Copilot-X，GPT Plugin。
 
 ## NLP 不存在了！
 
-## AGI，一切都才刚开始
+### AGI，一切都才刚开始
 
 新技术，尤其是革命性新技术的产生，会淘汰许多旧有工作及岗位，但同时也将以同样的速度创造新工作。
 
-只是原来设想先从体力劳动者的工作开始替代的 AI，采用了迂回的道路，先袭击了 AI 从业者，随后开始偷袭脑力劳动者。
+只是原来设想先从体力劳动者的工作开始替代的 AI，采用了迂回的道路，**先袭击了 AI 从业者，随后开始偷袭脑力劳动者**。
 
 ![传统 NLP 与 ChatGPT 旧文配图 8](/lanposui-blog/images/archive/2023-chatgpt-traditional-nlp/image-008.webp)
 

@@ -292,6 +292,7 @@ export const posts: Post[] = [
     tags: ["ChatGPT", "NLP", "大模型"],
     description:
       "ChatGPT 刚出现时，对传统 NLP、算法工程师和语言模型范式变化的一次早期记录。",
+    cover: "/images/archive/2023-chatgpt-traditional-nlp/cover.webp",
     wechat: "https://mp.weixin.qq.com/s/mv_QjtEXJZ_0EXMUokRobg",
   },
   {
@@ -306,6 +307,7 @@ export const posts: Post[] = [
     tags: ["写作", "愿景", "系统积累"],
     description:
       "旧版砍柴与放羊故事：公开写作的愿景、元放羊，以及把劳动变成持续系统的早期思考。",
+    cover: "/images/archive/2022-chopping-herding-meta-herding/cover.webp",
     wechat: "https://mp.weixin.qq.com/s/3cCoRjTiBxdwAeLAQzAmTA",
   },
   {
