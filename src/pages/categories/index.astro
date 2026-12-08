@@ -18,14 +18,16 @@ const withBase = (path: string) => `${base}${path.replace(/^\/+/, "")}`;
     </header>
     <div class="taxonomy-list" data-reveal>
       {categories.map((category, idx) => (
-        <a href={withBase(`categories/${category.slug}/`)}>
-          <div class="card-top">
-            <span class="card-index mono">{String(idx + 1).padStart(2, "0")}</span>
-            <span class="card-count mono">{category.posts.length} 篇</span>
+        <a class="tax-row" href={withBase(`categories/${category.slug}/`)}>
+          <div class="tax-left">
+            <span class="tax-index mono">{String(idx + 1).padStart(2, "0")}</span>
+            <div class="tax-title-group">
+              <strong>{category.name}</strong>
+              <span class="tax-count mono">{category.posts.length} 篇 →</span>
+            </div>
           </div>
-          <strong>{category.name}</strong>
           <p class="title-fragments">
-            {category.posts.slice(0, 5).map(post => (
+            {category.posts.slice(0, 4).map(post => (
               <span data-publish-at={publishInstant(post)}>{post.title}</span>
             ))}
           </p>
@@ -38,11 +40,11 @@ const withBase = (path: string) => `${base}${path.replace(/^\/+/, "")}`;
 <style>
   .taxonomy-page {
     padding-top: 2.8rem;
-    padding-bottom: 3.5rem;
+    padding-bottom: 4rem;
   }
 
   .page-head {
-    padding-bottom: 1.8rem;
+    padding-bottom: 1.6rem;
     border-bottom: 2px solid var(--ink);
   }
 
@@ -52,12 +54,12 @@ const withBase = (path: string) => `${base}${path.replace(/^\/+/, "")}`;
 
   h1 {
     margin: 0.45rem 0 0;
-    font-size: clamp(2rem, 4.2vw, 3.1rem);
-    line-height: 1.15;
+    font-size: clamp(1.9rem, 3.8vw, 2.8rem);
+    line-height: 1.18;
   }
 
   .page-sub {
-    margin: 0.7rem 0 0;
+    margin: 0.65rem 0 0;
     color: var(--muted);
     font-size: 0.94rem;
   }
@@ -67,88 +69,104 @@ const withBase = (path: string) => `${base}${path.replace(/^\/+/, "")}`;
   }
 
   .taxonomy-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1px;
-    margin-top: 2rem;
-    border: 1px solid var(--line);
-    background: var(--line);
+    margin-top: 0.6rem;
   }
 
-  .taxonomy-list a {
-    display: flex;
-    flex-direction: column;
-    min-height: 14rem;
-    padding: 1.55rem 1.6rem;
-    background: var(--card);
+  .tax-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(220px, 0.36fr) minmax(0, 1fr);
+    gap: 1rem 2.4rem;
+    align-items: start;
+    padding: 1.65rem 0.7rem;
+    border-bottom: 1px solid var(--line);
     text-decoration: none;
     transition:
       background-color 160ms ease,
-      color 160ms ease;
+      padding-left 160ms ease;
   }
 
-  .taxonomy-list a:hover {
+  .tax-row::before {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
     background: var(--blue);
-    color: var(--stage-ink);
+    content: "";
+    opacity: 0;
+    transition: opacity 150ms ease;
   }
 
-  .card-top {
+  .tax-row:hover {
+    background: var(--blue-soft);
+    padding-left: 1.15rem;
+  }
+
+  .tax-row:hover::before {
+    opacity: 1;
+  }
+
+  .tax-left {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
   }
 
-  .card-index {
+  .tax-index {
     color: var(--blue);
     font-size: 0.82rem;
     font-weight: 700;
+    letter-spacing: 0.06em;
   }
 
-  .card-count {
-    padding: 0.16rem 0.55rem;
-    background: var(--blue-soft);
-    color: var(--blue);
-    font-size: 0.75rem;
-    font-weight: 700;
-  }
-
-  .taxonomy-list strong {
+  .tax-title-group strong {
     display: block;
-    margin-top: 1.35rem;
     font-family: var(--display);
-    font-size: 1.58rem;
-    line-height: 1.28;
+    font-size: 1.38rem;
+    line-height: 1.3;
     color: var(--ink);
+  }
+
+  .tax-row:hover .tax-title-group strong {
+    color: var(--blue);
+  }
+
+  .tax-count {
+    display: inline-block;
+    margin-top: 0.35rem;
+    color: var(--muted);
+    font-size: 0.78rem;
+  }
+
+  .tax-row:hover .tax-count {
+    color: var(--blue);
   }
 
   .title-fragments {
     display: grid;
-    gap: 0.34rem;
-    margin: 1rem 0 0;
-    padding-top: 0.9rem;
-    border-top: 1px solid var(--line);
+    gap: 0.42rem;
+    margin: 0.1rem 0 0;
     color: var(--muted);
-    font-size: 0.86rem;
+    font-size: 0.92rem;
     line-height: 1.62;
   }
 
-  .taxonomy-list a:hover .card-index,
-  .taxonomy-list a:hover .card-count {
-    background: color-mix(in srgb, var(--stage-ink) 14%, transparent);
-    color: var(--cyan);
+  .title-fragments span {
+    position: relative;
+    padding-left: 0.85rem;
   }
 
-  .taxonomy-list a:hover .card-index {
-    background: none;
+  .title-fragments span::before {
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 4px;
+    height: 4px;
+    background: var(--line-strong);
+    content: "";
   }
 
-  .taxonomy-list a:hover strong {
-    color: var(--stage-ink);
-  }
-
-  .taxonomy-list a:hover .title-fragments {
-    border-top-color: color-mix(in srgb, var(--stage-ink) 22%, transparent);
-    color: color-mix(in srgb, var(--stage-ink) 88%, transparent);
+  .tax-row:hover .title-fragments span::before {
+    background: var(--blue);
   }
 
   .title-fragments span[hidden] {
@@ -156,8 +174,10 @@ const withBase = (path: string) => `${base}${path.replace(/^\/+/, "")}`;
   }
 
   @media (max-width: 760px) {
-    .taxonomy-list {
+    .tax-row {
       grid-template-columns: 1fr;
+      gap: 0.8rem;
+      padding: 1.35rem 0.4rem;
     }
   }
 </style>
