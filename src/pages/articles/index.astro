@@ -151,19 +151,18 @@ const withBase = (path: string) => `${base}${path.replace(/^\/+/, "")}`;
 
   .row::before {
     position: absolute;
-    inset: 0.35rem auto 0.35rem 0;
-    width: 2.5px;
-    border-radius: 2px;
+    inset: 0 auto 0 0;
+    width: 4px;
     background: var(--blue);
     content: "";
     opacity: 0;
-    transition: opacity 160ms ease;
+    transition: opacity 150ms ease;
   }
 
   .row:hover {
     background: var(--blue-soft);
-    border-bottom-color: color-mix(in srgb, var(--blue) 42%, transparent);
-    padding-left: 0.95rem;
+    border-bottom-color: var(--blue);
+    padding-left: 1.1rem;
   }
 
   .row:hover::before {

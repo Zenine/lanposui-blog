@@ -56,91 +56,95 @@ const siteLd = {
 };
 ---
 
-<BaseLayout>
+<BaseLayout pageClass="home-page dark-masthead">
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(siteLd)} />
   </Fragment>
   <main>
-    <section class="wrap home-hero">
-      <div class="hero-copy">
-        <svg class="hero-arc" viewBox="0 0 212 110" aria-hidden="true">
-          <path d="M22 100 A 78 78 0 0 1 178 100" fill="none" stroke="var(--blue)" stroke-width="1" opacity="0.28" stroke-dasharray="2 4" />
-          <path class="draw" style="--d: 0ms" pathLength="100" d="M22 100 A 78 78 0 0 1 100 22" fill="none" stroke="var(--blue)" stroke-width="5" />
-          <g class="drift drift-a">
-            <g transform="translate(3 -8) rotate(5 123 27)">
-              <path class="draw" style="--d: 140ms" pathLength="100" d="M110.9 22.8 A 78 78 0 0 1 136.6 31.1" fill="none" stroke="var(--blue)" stroke-width="5" />
+    <!-- ── 全宽深海蓝图纸舞台 ── -->
+    <section class="hero-stage">
+      <div class="wrap home-hero">
+        <div class="hero-copy">
+          <svg class="hero-arc" viewBox="0 0 212 110" aria-hidden="true">
+            <path d="M22 100 A 78 78 0 0 1 178 100" fill="none" stroke="var(--cyan)" stroke-width="1" opacity="0.28" stroke-dasharray="2 4" />
+            <path class="draw" style="--d: 0ms" pathLength="100" d="M22 100 A 78 78 0 0 1 100 22" fill="none" stroke="var(--blue)" stroke-width="5.5" />
+            <g class="drift drift-a">
+              <g transform="translate(3 -8) rotate(5 123 27)">
+                <path class="draw" style="--d: 140ms" pathLength="100" d="M110.9 22.8 A 78 78 0 0 1 136.6 31.1" fill="none" stroke="var(--blue)" stroke-width="5" />
+              </g>
             </g>
-          </g>
-          <g class="drift drift-b">
-            <g transform="translate(10 -9) rotate(10 156 47)">
-              <path class="draw" style="--d: 280ms" pathLength="100" d="M148 38.5 A 78 78 0 0 1 164.7 56.4" fill="none" stroke="var(--cyan)" stroke-width="4" />
+            <g class="drift drift-b">
+              <g transform="translate(10 -9) rotate(10 156 47)">
+                <path class="draw" style="--d: 280ms" pathLength="100" d="M148 38.5 A 78 78 0 0 1 164.7 56.4" fill="none" stroke="var(--cyan)" stroke-width="4.2" />
+              </g>
             </g>
-          </g>
-          <g class="drift drift-c">
-            <g transform="translate(18 -5) rotate(16 174 76)">
-              <path class="draw" style="--d: 420ms" pathLength="100" d="M171.3 68.3 A 78 78 0 0 1 176.3 83.8" fill="none" stroke="var(--blue)" stroke-width="3.5" opacity="0.8" />
+            <g class="drift drift-c">
+              <g transform="translate(18 -5) rotate(16 174 76)">
+                <path class="draw" style="--d: 420ms" pathLength="100" d="M171.3 68.3 A 78 78 0 0 1 176.3 83.8" fill="none" stroke="var(--cyan)" stroke-width="3.5" opacity="0.85" />
+              </g>
             </g>
-          </g>
-          <g class="drift drift-d">
-            <g transform="translate(24 4) rotate(22 178 97)">
-              <path class="draw" style="--d: 540ms" pathLength="100" d="M177.8 94.6 A 78 78 0 0 1 178 100" fill="none" stroke="var(--blue)" stroke-width="3" opacity="0.55" />
+            <g class="drift drift-d">
+              <g transform="translate(24 4) rotate(22 178 97)">
+                <path class="draw" style="--d: 540ms" pathLength="100" d="M177.8 94.6 A 78 78 0 0 1 178 100" fill="none" stroke="var(--blue)" stroke-width="3" opacity="0.65" />
+              </g>
             </g>
-          </g>
-          <line x1="6" y1="100" x2="194" y2="100" stroke="var(--muted)" stroke-width="0.7" opacity="0.45" />
-        </svg>
-        <p class="kicker">AI 时代技术决策者的判断笔记</p>
-        <h1>在破碎信息里，<br />留下判断的现场。</h1>
-        <p class="lead">
-          这里不追逐更响的观点，只保存问题发生时的依据、边界、选择和代价。
-        </p>
-        <div class="hero-actions" aria-label="首页快捷入口">
-          <a class="btn-primary" href={withBase("articles/")}>阅读全部文章</a>
-          <a class="btn-ghost" href={withBase("collections/")}>浏览专题合集</a>
-          <a class="btn-ghost" href={withBase("search/")}>站内检索</a>
+            <line x1="6" y1="100" x2="194" y2="100" stroke="var(--stage-line)" stroke-width="0.9" />
+          </svg>
+          <p class="kicker kicker-light">AI 时代技术决策者的判断笔记</p>
+          <h1>在破碎信息里，<br />留下判断的现场。</h1>
+          <p class="lead">
+            这里不追逐更响的观点，只保存问题发生时的依据、边界、选择和代价。
+          </p>
+          <div class="hero-actions" aria-label="首页快捷入口">
+            <a class="btn-primary" href={withBase("articles/")}>阅读全部文章 →</a>
+            <a class="btn-ghost" href={withBase("collections/")}>浏览专题合集</a>
+            <a class="btn-ghost" href={withBase("search/")}>站内检索</a>
+          </div>
+          <dl class="signal" aria-label="站点数据概览">
+            <div>
+              <dt>Archive</dt>
+              <dd><strong class="mono">{publishedPosts.length}</strong> 篇公开文章</dd>
+            </div>
+            <div>
+              <dt>Topics</dt>
+              <dd><strong class="mono">{categories.length}</strong> 个判断主题</dd>
+            </div>
+            <div>
+              <dt>Series</dt>
+              <dd><strong class="mono">{collections.length}</strong> 个连续专题</dd>
+            </div>
+          </dl>
         </div>
-        <dl class="signal" aria-label="站点数据概览">
-          <div>
-            <dt>Archive</dt>
-            <dd><strong class="mono">{publishedPosts.length}</strong> 篇公开文章</dd>
-          </div>
-          <div>
-            <dt>Topics</dt>
-            <dd><strong class="mono">{categories.length}</strong> 个判断主题</dd>
-          </div>
-          <div>
-            <dt>Series</dt>
-            <dd><strong class="mono">{collections.length}</strong> 个连续专题</dd>
-          </div>
-        </dl>
-      </div>
 
-      <div class="hero-panel" data-reveal>
-        <a class="feature" href={withBase(latest.href)} data-publish-at={publishInstant(latest)}>
-          <div class="feature-media">
-            {latest.cover && (
-              <img
-                src={withBase(latest.cover)}
-                alt=""
-                fetchpriority="high"
-                width={latestCoverDims?.width}
-                height={latestCoverDims?.height}
-              />
-            )}
-          </div>
-          <div class="feature-body">
-            <div class="feature-meta">
-              <span class="issue-badge">{formatIssue(latest.issue)}</span>
-              <span class="feature-cat">最新文章 · {latest.category}</span>
+        <div class="hero-panel" data-reveal>
+          <a class="feature" href={withBase(latest.href)} data-publish-at={publishInstant(latest)}>
+            <div class="feature-top">
+              <span class="feature-tag mono">LATEST · {formatIssue(latest.issue)}</span>
               <time datetime={latest.date}>{latest.date}</time>
             </div>
-            <strong>{latest.title}</strong>
-            <p>{latest.description}</p>
-            <span class="feature-cta">阅读全文 <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
+            <div class="feature-media">
+              {latest.cover && (
+                <img
+                  src={withBase(latest.cover)}
+                  alt=""
+                  fetchpriority="high"
+                  width={latestCoverDims?.width}
+                  height={latestCoverDims?.height}
+                />
+              )}
+            </div>
+            <div class="feature-body">
+              <span class="feature-cat">{latest.category} · {latest.collection}</span>
+              <strong>{latest.title}</strong>
+              <p>{latest.description}</p>
+              <span class="feature-cta">进入判断现场 <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </div>
       </div>
     </section>
 
+    <!-- ── 浅色纸面：瑞士刊物索引 ── -->
     <section class="wrap article-list" aria-labelledby="article-list-title">
       <div class="section-bar">
         <div class="section-title-group">
@@ -166,6 +170,7 @@ const siteLd = {
       </ol>
     </section>
 
+    <!-- ── 无间隙建筑分类格栅（悬停全格电光蓝反色） ── -->
     <section class="wrap discovery" aria-labelledby="discovery-title">
       <div class="section-bar">
         <div class="section-title-group">
@@ -179,13 +184,14 @@ const siteLd = {
           <a href={withBase(`categories/${category.slug}/`)}>
             <span class="cat-index mono">{String(idx + 1).padStart(2, "0")}</span>
             <strong>{category.name}</strong>
-            <span class="cat-count mono">{category.posts.length} 篇</span>
+            <span class="cat-count mono">{category.posts.length} 篇 →</span>
           </a>
         ))}
       </div>
     </section>
 
-    <section class="wrap discovery" aria-labelledby="collections-title">
+    <!-- ── 合集目录 ── -->
+    <section class="wrap discovery collections-sec" aria-labelledby="collections-title">
       <div class="section-bar">
         <div class="section-title-group">
           <p class="kicker">Collections</p>
@@ -208,43 +214,55 @@ const siteLd = {
       </div>
     </section>
 
-    <section class="wrap recommended" aria-labelledby="recommended-title">
-      <div class="section-bar">
-        <div class="section-title-group">
-          <p class="kicker">Selected</p>
-          <h2 id="recommended-title">继续读相关判断</h2>
+    <!-- ── 深海蓝通栏精选画廊带 ── -->
+    <section class="recommended-band" aria-labelledby="recommended-title">
+      <div class="wrap recommended">
+        <div class="section-bar section-bar-dark">
+          <div class="section-title-group">
+            <p class="kicker kicker-light">Selected</p>
+            <h2 id="recommended-title">继续读相关判断</h2>
+          </div>
+          <a class="section-more section-more-dark" href={withBase("articles/")}>按时间归档 <span aria-hidden="true">→</span></a>
         </div>
-      </div>
-      <div class="rail" data-reveal>
-        {recommended.map(post => (
-          <a href={withBase(post.href)} data-publish-at={publishInstant(post)}>
-            <div class="rail-meta">
-              <span class="issue-badge">{formatIssue(post.issue)}</span>
-              <time datetime={post.date}>{post.date}</time>
-            </div>
-            <strong>{post.title}</strong>
-            <p>{post.description}</p>
-            <span class="rail-cat">{post.category} · {post.collection}</span>
-          </a>
-        ))}
+        <div class="rail" data-reveal>
+          {recommended.map(post => (
+            <a href={withBase(post.href)} data-publish-at={publishInstant(post)}>
+              <div class="rail-meta">
+                <span class="rail-issue mono">{formatIssue(post.issue)}</span>
+                <time datetime={post.date}>{post.date}</time>
+              </div>
+              <strong>{post.title}</strong>
+              <p>{post.description}</p>
+              <span class="rail-cat">{post.category} · {post.collection}</span>
+            </a>
+          ))}
+        </div>
       </div>
     </section>
   </main>
 </BaseLayout>
 
 <style>
-  main {
-    padding-bottom: 2rem;
+  /* ── 全宽深海蓝图纸首屏 ── */
+  .hero-stage {
+    position: relative;
+    border-bottom: 3px solid var(--blue);
+    background:
+      linear-gradient(90deg, var(--stage-grid) 1px, transparent 1px) 0 0 / 36px 36px,
+      linear-gradient(var(--stage-grid) 1px, transparent 1px) 0 0 / 36px 36px,
+      radial-gradient(ellipse 56% 64% at 10% 18%, color-mix(in srgb, var(--blue) 26%, transparent), transparent 70%),
+      radial-gradient(ellipse 42% 48% at 88% 12%, color-mix(in srgb, var(--cyan) 14%, transparent), transparent 68%),
+      var(--stage-bg);
+    color: var(--stage-ink);
   }
 
-  /* ── 首屏 Hero 舞台 ── */
   .home-hero {
     display: grid;
-    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
-    gap: 2.6rem 3.2rem;
-    align-items: end;
-    padding-top: 2.8rem;
-    padding-bottom: 3.6rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    gap: 2.8rem 3.4rem;
+    align-items: center;
+    padding-top: 3.2rem;
+    padding-bottom: 4rem;
   }
 
   .hero-copy {
@@ -254,9 +272,10 @@ const siteLd = {
   }
 
   .hero-arc {
-    width: min(260px, 68%);
-    margin-bottom: 1.5rem;
+    width: min(300px, 76%);
+    margin-bottom: 1.7rem;
     overflow: visible;
+    filter: drop-shadow(0 0 18px color-mix(in srgb, var(--blue) 35%, transparent));
   }
 
   .hero-arc .draw {
@@ -322,17 +341,17 @@ const siteLd = {
   }
 
   h1 {
-    margin: 0.7rem 0 0;
-    font-size: clamp(2.15rem, 4.1vw, 3.35rem);
-    line-height: 1.2;
+    margin: 0.8rem 0 0;
+    font-size: clamp(2.3rem, 4.3vw, 3.6rem);
+    line-height: 1.18;
     letter-spacing: -0.02em;
-    color: var(--ink);
+    color: var(--stage-ink);
   }
 
   .lead {
     max-width: 28rem;
-    margin: 1.15rem 0 0;
-    color: var(--muted);
+    margin: 1.2rem 0 0;
+    color: var(--stage-muted);
     font-size: 1.02rem;
     line-height: 1.82;
   }
@@ -341,100 +360,96 @@ const siteLd = {
     display: flex;
     flex-wrap: wrap;
     gap: 0.65rem;
-    margin-top: 1.65rem;
+    margin-top: 1.8rem;
   }
 
   .hero-actions a {
     display: inline-flex;
     align-items: center;
-    padding: 0.56rem 1.02rem;
-    border-radius: var(--radius-sm);
-    font-size: 0.85rem;
-    font-weight: 500;
+    padding: 0.6rem 1.1rem;
+    font-size: 0.86rem;
+    font-weight: 600;
     text-decoration: none;
     transition:
-      border-color 160ms ease,
-      background-color 160ms ease,
-      color 160ms ease,
-      transform 160ms ease;
+      border-color 150ms ease,
+      background-color 150ms ease,
+      color 150ms ease;
   }
 
   .btn-primary {
     border: 1px solid var(--blue);
     background: var(--blue);
-    color: var(--card-solid);
+    color: var(--stage-ink);
   }
 
   .btn-primary:hover {
-    background: color-mix(in srgb, var(--blue) 88%, var(--ink));
-    border-color: color-mix(in srgb, var(--blue) 88%, var(--ink));
+    border-color: var(--cyan);
+    background: var(--cyan);
+    color: var(--deep);
   }
 
   .btn-ghost {
-    border: 1px solid var(--line);
-    background: var(--card);
-    color: var(--ink-soft);
+    border: 1px solid var(--stage-line);
+    background: var(--stage-surface);
+    color: var(--stage-ink);
   }
 
   .btn-ghost:hover {
-    border-color: color-mix(in srgb, var(--blue) 55%, transparent);
-    background: var(--blue-soft);
-    color: var(--blue);
+    border-color: var(--cyan);
+    color: var(--cyan);
   }
 
   .signal {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, auto));
-    gap: 1.6rem;
+    gap: 1.8rem;
     width: 100%;
-    margin: 2.1rem 0 0;
-    padding-top: 1.35rem;
-    border-top: 1px solid var(--line);
+    margin: 2.3rem 0 0;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--stage-line);
   }
 
   .signal dt {
-    color: var(--muted);
+    color: var(--cyan);
     font-family: var(--mono);
     font-size: 0.68rem;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
   }
 
   .signal dd {
     margin: 0.3rem 0 0;
-    color: var(--muted);
+    color: var(--stage-muted);
     font-size: 0.84rem;
   }
 
   .signal dd strong {
-    color: var(--ink);
-    font-size: 1.15rem;
+    color: var(--stage-ink);
+    font-size: 1.25rem;
     font-weight: 700;
     margin-right: 0.18rem;
   }
 
-  /* ── 头条特写卡（深海蓝无缝画框） ── */
+  /* ── 首屏右侧头条特写（深海蓝无缝一体框） ── */
   .hero-panel {
     min-width: 0;
   }
 
   .feature {
     display: block;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    background: var(--card-solid);
+    border: 1px solid var(--stage-line);
+    background: var(--stage-surface);
     box-shadow: var(--shadow-feature);
     text-decoration: none;
     transition:
       border-color 180ms ease,
-      box-shadow 200ms ease,
-      transform 200ms ease;
+      transform 200ms ease,
+      box-shadow 200ms ease;
   }
 
   .feature:hover {
-    border-color: color-mix(in srgb, var(--blue) 52%, transparent);
-    box-shadow: var(--shadow-hover);
+    border-color: var(--cyan);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), 0 0 28px color-mix(in srgb, var(--blue) 32%, transparent);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -443,9 +458,28 @@ const siteLd = {
     }
   }
 
+  .feature-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.72rem 1.2rem;
+    border-bottom: 1px solid var(--stage-line);
+    font-size: 0.74rem;
+  }
+
+  .feature-tag {
+    color: var(--cyan);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .feature-top time {
+    color: var(--stage-muted);
+  }
+
   .feature-media {
     background: var(--cover-stage);
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--stage-line);
   }
 
   .feature img {
@@ -457,46 +491,34 @@ const siteLd = {
   }
 
   .feature-body {
-    padding: 1.35rem 1.5rem 1.45rem;
-  }
-
-  .feature-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.55rem 0.8rem;
-    font-size: 0.78rem;
+    padding: 1.35rem 1.45rem 1.5rem;
   }
 
   .feature-cat {
-    color: var(--muted);
-    font-weight: 500;
-  }
-
-  .feature-meta time {
-    margin-left: auto;
-    color: var(--muted);
-    font-size: 0.75rem;
+    color: var(--stage-muted);
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.04em;
   }
 
   .feature strong {
     display: block;
-    margin-top: 0.7rem;
+    margin-top: 0.55rem;
     font-family: var(--display);
-    font-size: clamp(1.22rem, 1.8vw, 1.48rem);
+    font-size: clamp(1.24rem, 1.85vw, 1.5rem);
     font-weight: 700;
     line-height: 1.38;
-    color: var(--ink);
+    color: var(--stage-ink);
   }
 
   .feature:hover strong {
-    color: var(--blue);
+    color: var(--cyan);
   }
 
   .feature p {
     margin: 0.65rem 0 0;
-    color: var(--muted);
-    font-size: 0.92rem;
+    color: var(--stage-muted);
+    font-size: 0.9rem;
     line-height: 1.72;
     display: -webkit-box;
     -webkit-line-clamp: 3;
@@ -507,18 +529,21 @@ const siteLd = {
   .feature-cta {
     display: inline-flex;
     align-items: center;
-    gap: 0.3rem;
-    margin-top: 1rem;
-    color: var(--blue);
-    font-size: 0.83rem;
+    gap: 0.35rem;
+    margin-top: 1.05rem;
+    color: var(--cyan);
+    font-size: 0.84rem;
     font-weight: 600;
   }
 
-  /* ── 通用区块刊头 ── */
+  /* ── 浅色纸面区通用刊头 ── */
   .article-list,
-  .discovery,
-  .recommended {
-    padding-top: 3.4rem;
+  .discovery {
+    padding-top: 3.8rem;
+  }
+
+  .collections-sec {
+    padding-bottom: 4.2rem;
   }
 
   .section-bar {
@@ -526,9 +551,13 @@ const siteLd = {
     align-items: flex-end;
     justify-content: space-between;
     gap: 1rem;
-    padding-top: 1.4rem;
+    padding-top: 1.35rem;
     padding-bottom: 1.15rem;
-    border-top: 2px solid var(--ink);
+    border-top: 3px solid var(--ink);
+  }
+
+  .section-bar-dark {
+    border-top-color: var(--cyan);
   }
 
   .section-title-group .kicker {
@@ -537,24 +566,32 @@ const siteLd = {
 
   .section-bar h2 {
     margin: 0.35rem 0 0;
-    font-size: clamp(1.38rem, 2.2vw, 1.75rem);
-    line-height: 1.25;
+    font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+    line-height: 1.22;
   }
 
   .section-more {
     color: var(--muted);
     font-size: 0.85rem;
-    font-weight: 500;
+    font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
-    transition: color 160ms ease;
+    transition: color 150ms ease;
   }
 
   .section-more:hover {
     color: var(--blue);
   }
 
-  /* ── 已发布文章：刊物编年索引（去方框化） ── */
+  .section-more-dark {
+    color: var(--stage-muted);
+  }
+
+  .section-more-dark:hover {
+    color: var(--cyan);
+  }
+
+  /* ── 瑞士报纸编年索引 ── */
   .post-list {
     margin: 0;
     padding: 0;
@@ -569,33 +606,31 @@ const siteLd = {
   .post-list a {
     position: relative;
     display: grid;
-    grid-template-columns: 4.8rem minmax(0, 1fr) auto 6.4rem;
-    gap: 0.5rem 1.25rem;
+    grid-template-columns: 5.2rem minmax(0, 1fr) auto 6.6rem;
+    gap: 0.5rem 1.3rem;
     align-items: baseline;
-    padding: 1.05rem 0.6rem;
+    padding: 1.12rem 0.7rem;
     border-bottom: 1px solid var(--line);
     text-decoration: none;
     transition:
-      background-color 160ms ease,
-      border-color 160ms ease,
-      padding-left 160ms ease;
+      background-color 150ms ease,
+      color 150ms ease,
+      padding-left 150ms ease;
   }
 
   .post-list a::before {
     position: absolute;
-    inset: 0.35rem auto 0.35rem 0;
-    width: 2.5px;
-    border-radius: 2px;
+    inset: 0 auto 0 0;
+    width: 4px;
     background: var(--blue);
     content: "";
     opacity: 0;
-    transition: opacity 160ms ease;
+    transition: opacity 150ms ease;
   }
 
   .post-list a:hover {
     background: var(--blue-soft);
-    border-bottom-color: color-mix(in srgb, var(--blue) 38%, transparent);
-    padding-left: 0.95rem;
+    padding-left: 1.1rem;
   }
 
   .post-list a:hover::before {
@@ -603,13 +638,10 @@ const siteLd = {
   }
 
   .post-issue {
-    color: var(--muted);
-    font-size: 0.76rem;
-    letter-spacing: 0.04em;
-  }
-
-  .post-list a:hover .post-issue {
     color: var(--blue);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
   }
 
   .post-main {
@@ -617,12 +649,12 @@ const siteLd = {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 0.25rem 0.65rem;
+    gap: 0.25rem 0.7rem;
   }
 
   .post-list strong {
     font-family: var(--sans);
-    font-size: 1.02rem;
+    font-size: 1.04rem;
     font-weight: 600;
     line-height: 1.48;
     color: var(--ink);
@@ -640,10 +672,10 @@ const siteLd = {
 
   .post-cat {
     padding: 0.16rem 0.55rem;
-    border-radius: 999px;
-    background: var(--paper-subtle);
+    border: 1px solid var(--line);
+    background: var(--card);
     color: var(--muted);
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     white-space: nowrap;
   }
 
@@ -653,59 +685,61 @@ const siteLd = {
     text-align: right;
   }
 
-  /* ── 按分类阅读 ── */
+  /* ── 无间隙建筑分类格栅（悬停整格电光蓝反色） ── */
   .category-strip {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-    gap: 0.85rem;
-    margin-top: 0.4rem;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1px;
+    border: 1px solid var(--line);
+    background: var(--line);
   }
 
   .category-strip a {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    min-height: 7.4rem;
-    padding: 1.15rem 1.2rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
+    min-height: 9.2rem;
+    padding: 1.35rem 1.35rem 1.25rem;
     background: var(--card);
     text-decoration: none;
     transition:
-      border-color 160ms ease,
-      box-shadow 180ms ease,
-      transform 180ms ease;
+      background-color 160ms ease,
+      color 160ms ease;
   }
 
   .category-strip a:hover {
-    border-color: color-mix(in srgb, var(--blue) 55%, transparent);
-    box-shadow: var(--shadow-hover);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .category-strip a:hover {
-      transform: translateY(-2px);
-    }
+    background: var(--blue);
+    color: var(--stage-ink);
   }
 
   .cat-index {
     color: var(--blue);
-    font-size: 0.74rem;
-    font-weight: 600;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
   }
 
   .category-strip strong {
-    margin-top: 0.9rem;
+    margin-top: 1.6rem;
     font-family: var(--display);
-    font-size: 1.15rem;
-    line-height: 1.3;
+    font-size: 1.28rem;
+    line-height: 1.28;
     color: var(--ink);
   }
 
   .cat-count {
-    margin-top: 0.45rem;
+    margin-top: 0.6rem;
     color: var(--muted);
     font-size: 0.78rem;
+  }
+
+  .category-strip a:hover .cat-index,
+  .category-strip a:hover .cat-count {
+    color: var(--cyan);
+  }
+
+  .category-strip a:hover strong {
+    color: var(--stage-ink);
   }
 
   /* ── 合集目录 ── */
@@ -715,31 +749,31 @@ const siteLd = {
 
   .collection-list a {
     display: grid;
-    grid-template-columns: 4.5rem 11.5rem minmax(0, 1fr);
+    grid-template-columns: 4.8rem 12rem minmax(0, 1fr);
     gap: 0.5rem 1.2rem;
     align-items: baseline;
-    padding: 1.15rem 0.5rem;
+    padding: 1.2rem 0.65rem;
     border-bottom: 1px solid var(--line);
     text-decoration: none;
     transition:
-      background-color 160ms ease,
-      border-color 160ms ease;
+      background-color 150ms ease,
+      border-color 150ms ease;
   }
 
   .collection-list a:hover {
     background: var(--blue-soft);
-    border-bottom-color: color-mix(in srgb, var(--blue) 42%, transparent);
+    border-bottom-color: var(--blue);
   }
 
   .collection-list small {
     color: var(--blue);
     font-size: 0.78rem;
-    font-weight: 600;
+    font-weight: 700;
   }
 
   .collection-list strong {
     font-family: var(--display);
-    font-size: 1.1rem;
+    font-size: 1.14rem;
     color: var(--ink);
   }
 
@@ -757,42 +791,52 @@ const siteLd = {
   }
 
   .collection-list .title-fragments span:not(:last-child)::after {
-    content: "·";
+    content: "/";
     margin-left: 0.85rem;
     color: var(--line-strong);
   }
 
-  /* ── 继续读相关判断（跨分类精选卡片） ── */
+  /* ── 深海蓝通栏精选画廊带 ── */
+  .recommended-band {
+    border-top: 2px solid var(--blue);
+    background:
+      linear-gradient(90deg, var(--stage-grid) 1px, transparent 1px) 0 0 / 36px 36px,
+      linear-gradient(var(--stage-grid) 1px, transparent 1px) 0 0 / 36px 36px,
+      var(--stage-bg);
+    color: var(--stage-ink);
+  }
+
+  .recommended {
+    padding-top: 3.6rem;
+    padding-bottom: 4.4rem;
+  }
+
+  .recommended h2 {
+    color: var(--stage-ink);
+  }
+
   .rail {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
+    gap: 1px;
     margin-top: 0.4rem;
+    border: 1px solid var(--stage-line);
+    background: var(--stage-line);
   }
 
   .rail a {
     display: flex;
     flex-direction: column;
-    padding: 1.35rem 1.35rem 1.25rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    background: var(--card);
+    padding: 1.5rem 1.45rem 1.4rem;
+    background: var(--stage-surface);
     text-decoration: none;
     transition:
-      border-color 160ms ease,
-      box-shadow 180ms ease,
-      transform 180ms ease;
+      background-color 160ms ease,
+      color 160ms ease;
   }
 
   .rail a:hover {
-    border-color: color-mix(in srgb, var(--blue) 55%, transparent);
-    box-shadow: var(--shadow-hover);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .rail a:hover {
-      transform: translateY(-2px);
-    }
+    background: var(--blue);
   }
 
   .rail-meta {
@@ -802,29 +846,32 @@ const siteLd = {
     gap: 0.5rem;
   }
 
+  .rail-issue {
+    color: var(--cyan);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
   .rail time {
-    color: var(--muted);
+    color: var(--stage-muted);
     font-size: 0.75rem;
   }
 
   .rail strong {
     display: block;
-    margin-top: 0.75rem;
+    margin-top: 0.85rem;
     font-family: var(--display);
-    font-size: 1.1rem;
+    font-size: 1.16rem;
     line-height: 1.42;
-    color: var(--ink);
-  }
-
-  .rail a:hover strong {
-    color: var(--blue);
+    color: var(--stage-ink);
   }
 
   .rail p {
-    margin: 0.65rem 0 0;
-    color: var(--muted);
-    font-size: 0.86rem;
-    line-height: 1.68;
+    margin: 0.7rem 0 0;
+    color: var(--stage-muted);
+    font-size: 0.87rem;
+    line-height: 1.7;
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
@@ -833,9 +880,15 @@ const siteLd = {
 
   .rail-cat {
     margin-top: auto;
-    padding-top: 0.95rem;
-    color: var(--muted);
-    font-size: 0.75rem;
+    padding-top: 1.1rem;
+    color: var(--cyan);
+    font-family: var(--mono);
+    font-size: 0.74rem;
+  }
+
+  .rail a:hover time,
+  .rail a:hover p {
+    color: color-mix(in srgb, var(--stage-ink) 88%, transparent);
   }
 
   /* ── 响应式断点 ── */
@@ -843,7 +896,8 @@ const siteLd = {
     .home-hero {
       grid-template-columns: 1fr;
       gap: 2.2rem;
-      padding-top: 2rem;
+      padding-top: 2.2rem;
+      padding-bottom: 3rem;
     }
 
     .rail {
@@ -851,7 +905,7 @@ const siteLd = {
     }
 
     .collection-list a {
-      grid-template-columns: 4rem minmax(0, 1fr);
+      grid-template-columns: 4.2rem minmax(0, 1fr);
     }
 
     .collection-list .title-fragments {
