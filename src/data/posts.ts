@@ -16,6 +16,21 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    issue: 165,
+    title: "OpenAI 和 Anthropic 突然联手，把发现秘密的大模型“灭口”了",
+    href: "/articles/openai-anthropic-pqc-blackbox/",
+    date: "2026-12-08",
+    publishAt: "2026-12-08T12:50:00+08:00",
+    category: "AI 与工程",
+    categorySlug: "ai-engineering",
+    collection: "AI 商业战略",
+    collectionSlug: "ai-business-strategy",
+    description: "发现了互联网加密的底层数学缺陷，具体是什么不公开，先把市场吓到强制平仓再来报平安，转头把模型锁起来——当刷分和画鹈鹕都刺激不动感官，硅谷双雄干脆联手演一把“太危险不敢给你看”。",
+    tags: ["AI", "OpenAI", "Anthropic", "后量子加密", "AI安全"],
+    cover: "/images/165-openai-anthropic-pqc-blackbox-cover.webp",
+    wechat: "https://mp.weixin.qq.com/s/Cm6r_TbjE3VPtNkOqndXDQ",
+  },
+  {
     issue: 90,
     title: "大厂绕开医保之后，留在院内算账的 AI 在做什么？",
     href: "/articles/hospital-ai-billing-quality/",
