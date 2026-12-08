@@ -386,23 +386,26 @@ const breadcrumbLd = currentPost
 
   .prose :global(h2) {
     position: relative;
-    margin: 3.2rem 0 1.05rem;
-    padding-top: 1.4rem;
-    border-top: 2px solid var(--ink);
+    margin: 3rem 0 1.15rem;
+    padding: 0.62rem 1rem;
+    border-left: 4px solid var(--blue);
+    background: var(--blue-soft);
     color: var(--ink);
     font-family: var(--display);
-    font-size: clamp(1.42rem, 2.4vw, 1.76rem);
+    font-size: clamp(1.32rem, 2.2vw, 1.62rem);
     font-weight: 700;
-    line-height: 1.35;
+    line-height: 1.38;
     scroll-margin-top: 5.2rem;
   }
 
   .prose :global(h3) {
     position: relative;
-    margin: 2.2rem 0 0.75rem;
+    margin: 2.2rem 0 0.85rem;
+    padding-left: 0.85rem;
+    border-left: 3px solid var(--cyan);
     color: var(--ink);
     font-family: var(--sans);
-    font-size: 1.16rem;
+    font-size: 1.14rem;
     font-weight: 700;
     line-height: 1.45;
     scroll-margin-top: 5.2rem;
@@ -436,8 +439,13 @@ const breadcrumbLd = currentPost
   }
 
   .prose :global(strong) {
-    color: var(--ink);
+    color: var(--blue);
     font-weight: 700;
+  }
+
+  .prose :global(em) {
+    font-style: normal;
+    color: var(--muted);
   }
 
   .prose :global(a) {
@@ -518,10 +526,11 @@ const breadcrumbLd = currentPost
   }
 
   .prose :global(hr) {
+    max-width: 220px;
+    height: 2px;
     margin: 2.8rem auto;
     border: 0;
-    border-top: 1px solid var(--line);
-    width: 100%;
+    background: linear-gradient(90deg, transparent, var(--cyan), transparent);
   }
 
   .prose :global(code) {
@@ -608,7 +617,7 @@ const breadcrumbLd = currentPost
   }
 
   .prose :global(th) {
-    border-bottom: 2px solid var(--ink);
+    border-bottom: 2px solid var(--blue);
     background: var(--paper-subtle);
     color: var(--ink);
     font-weight: 700;
