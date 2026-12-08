@@ -44,30 +44,78 @@ const withBase = (path: string) => `${base}${path.replace(/^\/+/, "")}`;
     </script>
   </Fragment>
   <main class="wrap search-page">
-    <p class="kicker">Search</p>
-    <h1>检索</h1>
-    <div id="search"></div>
+    <header class="page-head">
+      <p class="kicker">Search</p>
+      <h1>检索</h1>
+      <p class="page-sub">全文离线索引，支持按关键词快速定位历史判断与数据锚点。</p>
+    </header>
+    <div id="search" class="search-panel"></div>
   </main>
 </BaseLayout>
 
 <style>
   .search-page {
-    padding-top: 3rem;
-    padding-bottom: 6rem;
+    padding-top: 2.8rem;
+    padding-bottom: 4rem;
+  }
+
+  .page-head {
+    padding-bottom: 1.8rem;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .page-head .kicker {
+    margin: 0;
   }
 
   h1 {
-    margin: 0.5rem 0 2rem;
-    font-size: clamp(3rem, 7vw, 6rem);
-    line-height: 1;
+    margin: 0.45rem 0 0;
+    font-size: clamp(2rem, 4.2vw, 3.1rem);
+    line-height: 1.15;
   }
 
-  #search {
+  .page-sub {
+    margin: 0.7rem 0 0;
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+
+  .search-panel {
     max-width: 780px;
+    margin-top: 2rem;
+    --pagefind-ui-scale: 0.96;
     --pagefind-ui-primary: var(--blue);
     --pagefind-ui-text: var(--ink);
     --pagefind-ui-background: var(--card-solid);
     --pagefind-ui-border: var(--line);
-    --pagefind-ui-font: inherit;
+    --pagefind-ui-tag: var(--paper-subtle);
+    --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: var(--radius-md);
+    --pagefind-ui-font: var(--sans);
+  }
+
+  .search-panel :global(.pagefind-ui__search-input) {
+    box-shadow: var(--shadow-header);
+  }
+
+  .search-panel :global(.pagefind-ui__result) {
+    padding: 1.25rem 0;
+    border-top-color: var(--line);
+  }
+
+  .search-panel :global(.pagefind-ui__result-link) {
+    font-family: var(--display);
+    color: var(--ink);
+  }
+
+  .search-panel :global(.pagefind-ui__result-link:hover) {
+    color: var(--blue);
+  }
+
+  .search-panel :global(mark) {
+    padding: 0.05em 0.25em;
+    border-radius: 3px;
+    background: var(--blue-soft);
+    color: var(--blue);
   }
 </style>

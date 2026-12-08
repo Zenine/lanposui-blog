@@ -196,17 +196,16 @@ assertIncludes(home, "订阅 RSS", "home");
 assertIncludes(home, "data-reveal", "home");
 assertMatches(cssBundle, /arc-draw/, "css bundle hero arc draw");
 assertMatches(cssBundle, /\.feature[^{]* img[^{]*\{[^}]*object-fit:contain/, "css bundle home feature image contains full cover");
-assertMatches(cssBundle, /\.lead-cover[^{]*\{[^}]*object-fit:contain/, "css bundle home lead cover contains full cover");
-assertMatches(
-  home,
-  /class="lead-post"[\s\S]*?<img[^>]+class="lead-cover"[^>]+width="\d+"[^>]+height="\d+"/,
-  "home lead post cover image dimensions",
-);
-assertNotEqual(
-  extractCardHref(home, "feature"),
-  extractCardHref(home, "lead-post"),
-  "home hero feature and article lead post href",
-);
+const homeArticleIndex = home.match(/<section[^>]+aria-labelledby="article-list-title"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+if (!homeArticleIndex) {
+  throw new Error("home is missing the article index");
+}
+assertExcludes(homeArticleIndex, "<img", "home article index");
+assertIncludes(homeArticleIndex, 'href="/lanposui-blog/articles/"', "home article index");
+const homeFeatureHref = extractCardHref(home, "feature");
+const homeIndexHrefs = [...homeArticleIndex.matchAll(/<li[^>]+data-publish-at="\d+"[^>]*>\s*<a[^>]+href="([^"]+)"/g)]
+  .map(match => match[1]);
+assertExcludes(homeArticleIndex, `href="${homeFeatureHref}"`, "home article index");
 
 // 灯箱与代码块复制按钮样式
 assertMatches(cssBundle, /lightbox/, "css bundle lightbox");
@@ -229,6 +228,10 @@ if (postHrefs.length === 0) {
 }
 for (const href of postHrefs) {
   assertIncludes(archive, `/lanposui-blog${href}`, "archive lists every post in posts.ts");
+  const url = `/lanposui-blog${href}`;
+  if (url !== homeFeatureHref && !homeIndexHrefs.includes(url)) {
+    throw new Error(`home article index is missing a scheduled link for ${url}`);
+  }
 }
 
 const collectionsIndex = readFileSync(join(root, "dist", "collections", "index.html"), "utf8");
@@ -282,12 +285,6 @@ function assertMatches(text, pattern, label) {
 function assertExcludes(html, unexpected, page) {
   if (html.includes(unexpected)) {
     throw new Error(`${page} should not include ${unexpected}`);
-  }
-}
-
-function assertNotEqual(actual, unexpected, label) {
-  if (actual === unexpected) {
-    throw new Error(`${label} should not be duplicated: ${actual}`);
   }
 }
 

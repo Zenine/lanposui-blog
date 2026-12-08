@@ -9,6 +9,9 @@ for (const post of posts) {
   byYear.set(year, [...(byYear.get(year) ?? []), post]);
 }
 const years = [...byYear.entries()];
+const formatIssue = (issue: number) =>
+  issue > 0 && issue < 1000 ? `NO.${String(issue).padStart(3, "0")}` : "ARCHIVE";
+
 const base = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
@@ -17,32 +20,41 @@ const withBase = (path: string) => `${base}${path.replace(/^\/+/, "")}`;
 
 <BaseLayout title="文章" description="蓝破碎半圆已发布文章列表。">
   <main class="wrap archive">
-    <p class="kicker">Archive</p>
-    <h1>文章</h1>
+    <header class="page-head">
+      <p class="kicker">Archive</p>
+      <h1>文章</h1>
+      <p class="page-sub">按时间倒序归档全部公开判断，共 <strong class="mono">{posts.length}</strong> 篇。</p>
+    </header>
     {years.map(([year, yearPosts]) => (
       <section class="year-block" data-reveal>
-        <h2 class="year mono">{year}</h2>
+        <div class="year-head">
+          <h2 class="year mono">{year}</h2>
+          <span class="year-count mono">{yearPosts.length} 篇</span>
+        </div>
         <div class="list">
-          {yearPosts.map((post) => {
-            return (
-              <a class="row" href={withBase(post.href)} data-publish-at={publishInstant(post)}>
-                {post.cover && (
-                  <img
-                    class="thumb"
-                    src={withBase(post.cover)}
-                    alt=""
-                    width="120"
-                    height="66"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                )}
+          {yearPosts.map((post) => (
+            <a class="row" href={withBase(post.href)} data-publish-at={publishInstant(post)}>
+              {post.cover && (
+                <img
+                  class="thumb"
+                  src={withBase(post.cover)}
+                  alt=""
+                  width="144"
+                  height="81"
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
+              <div class="row-copy">
+                <div class="row-eyebrow">
+                  <span class="issue-badge">{formatIssue(post.issue)}</span>
+                  <span class="row-tax">{post.category} · {post.collection}</span>
+                </div>
                 <strong>{post.title}</strong>
-                <p>{post.category} · {post.collection}</p>
-                <time datetime={post.date}>{post.date}</time>
-              </a>
-            );
-          })}
+              </div>
+              <time datetime={post.date}>{post.date}</time>
+            </a>
+          ))}
         </div>
       </section>
     ))}
@@ -51,26 +63,52 @@ const withBase = (path: string) => `${base}${path.replace(/^\/+/, "")}`;
 
 <style>
   .archive {
-    padding-top: 3rem;
-    padding-bottom: 6rem;
+    padding-top: 2.8rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .page-head {
+    padding-bottom: 1.8rem;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .page-head .kicker {
+    margin: 0;
   }
 
   h1 {
-    margin: 0.5rem 0 2rem;
-    font-size: clamp(3rem, 7vw, 6rem);
-    line-height: 1;
+    margin: 0.45rem 0 0;
+    font-size: clamp(2rem, 4.2vw, 3.1rem);
+    line-height: 1.15;
+  }
+
+  .page-sub {
+    margin: 0.7rem 0 0;
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+
+  .page-sub strong {
+    color: var(--ink);
   }
 
   .year-block {
-    margin-top: 2.6rem;
+    margin-top: 2.8rem;
+  }
+
+  .year-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
   }
 
   .year {
-    margin: 0 0 0.6rem;
-    color: var(--muted);
-    font-size: 1.05rem;
-    font-weight: 400;
-    letter-spacing: 0.12em;
+    margin: 0;
+    color: var(--ink);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
   }
 
   .year::after {
@@ -83,92 +121,114 @@ const withBase = (path: string) => `${base}${path.replace(/^\/+/, "")}`;
     transform: scaleX(-1);
   }
 
+  .year-count {
+    color: var(--muted);
+    font-size: 0.78rem;
+  }
+
   .list {
     border-top: 1px solid var(--line);
   }
 
   .row {
+    position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 8rem;
-    gap: 0.6rem 1rem;
-    align-content: center;
-    padding: 1.3rem 0;
+    grid-template-columns: minmax(0, 1fr) 6.5rem;
+    gap: 0.6rem 1.3rem;
+    align-items: center;
+    padding: 1.15rem 0.6rem;
     border-bottom: 1px solid var(--line);
     text-decoration: none;
-    transition: border-color 160ms ease;
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      padding-left 160ms ease;
   }
 
   .row:has(.thumb) {
-    grid-template-columns: 120px minmax(0, 1fr) 8rem;
-    align-items: center;
+    grid-template-columns: 144px minmax(0, 1fr) 6.5rem;
+  }
+
+  .row::before {
+    position: absolute;
+    inset: 0.35rem auto 0.35rem 0;
+    width: 2.5px;
+    border-radius: 2px;
+    background: var(--blue);
+    content: "";
+    opacity: 0;
+    transition: opacity 160ms ease;
   }
 
   .row:hover {
-    border-bottom-color: color-mix(in srgb, var(--blue) 55%, transparent);
+    background: var(--blue-soft);
+    border-bottom-color: color-mix(in srgb, var(--blue) 42%, transparent);
+    padding-left: 0.95rem;
   }
 
-  .row:hover strong {
-    text-decoration: underline;
-    text-decoration-color: color-mix(in srgb, var(--blue) 45%, transparent);
-    text-underline-offset: 0.18em;
+  .row:hover::before {
+    opacity: 1;
   }
 
   .thumb {
-    grid-column: 1;
-    grid-row: 1 / span 2;
-    width: 120px;
-    height: 66px;
+    width: 144px;
+    height: 81px;
+    aspect-ratio: 16 / 9;
     border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
     object-fit: contain;
-    background: var(--paper);
+    background: var(--cover-stage);
   }
 
-  .row time {
-    grid-column: 2;
-    grid-row: 1 / span 2;
+  .row-copy {
+    min-width: 0;
+  }
+
+  .row-eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.75rem;
+  }
+
+  .row-tax {
     color: var(--muted);
-    font-family: var(--sans);
-    font-size: 0.86rem;
-  }
-
-  .row:has(.thumb) time {
-    grid-column: 3;
+    font-size: 0.78rem;
   }
 
   .row strong {
-    font-size: 1.25rem;
-    line-height: 1.45;
+    display: block;
+    margin-top: 0.35rem;
+    font-family: var(--display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.42;
+    color: var(--ink);
   }
 
-  .row p {
-    grid-column: 1;
-    margin: 0;
+  .row:hover strong {
+    color: var(--blue);
+  }
+
+  .row time {
     color: var(--muted);
-    font-family: var(--sans);
-    font-size: 0.86rem;
+    font-size: 0.8rem;
+    text-align: right;
   }
 
-  .row:has(.thumb) strong,
-  .row:has(.thumb) p {
-    grid-column: 2;
-  }
-
-  @media (max-width: 640px) {
+  @media (max-width: 680px) {
     .row,
     .row:has(.thumb) {
       grid-template-columns: minmax(0, 1fr);
+      padding: 1rem 0.3rem;
     }
 
     .thumb {
       display: none;
     }
 
-    .row time,
-    .row:has(.thumb) time,
-    .row:has(.thumb) strong,
-    .row:has(.thumb) p {
-      grid-column: 1;
-      grid-row: auto;
+    .row time {
+      text-align: left;
     }
   }
 </style>

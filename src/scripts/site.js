@@ -250,8 +250,18 @@ function initPublishFilter() {
   }
 }
 
+function initHeaderScroll() {
+  const sync = () => {
+    document.body.classList.toggle("is-scrolled", window.scrollY > 12);
+  };
+  addEventListener("scroll", sync, { passive: true });
+  sync();
+  onCleanup(() => removeEventListener("scroll", sync));
+}
+
 function initPage() {
   initPublishFilter();
+  initHeaderScroll();
   initThemeToggle();
   initReveal();
   initCopyButtons();

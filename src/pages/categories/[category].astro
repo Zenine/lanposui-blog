@@ -10,6 +10,8 @@ export function getStaticPaths() {
 }
 
 const { category } = Astro.props;
+const formatIssue = (issue: number) =>
+  issue > 0 && issue < 1000 ? `NO.${String(issue).padStart(3, "0")}` : "ARCHIVE";
 const base = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
@@ -18,13 +20,25 @@ const withBase = (path: string) => `${base}${path.replace(/^\/+/, "")}`;
 
 <BaseLayout title={category.name} description={`蓝破碎半圆「${category.name}」分类文章。`}>
   <main class="wrap archive">
-    <p class="kicker">Category</p>
-    <h1>{category.name}</h1>
+    <header class="page-head">
+      <div class="head-top">
+        <p class="kicker">Category</p>
+        <a class="back-link" href={withBase("categories/")}>← 全部分类</a>
+      </div>
+      <h1>{category.name}</h1>
+      <p class="page-sub">该主题下共收录 <strong class="mono">{category.posts.length}</strong> 篇公开判断。</p>
+    </header>
     <div class="list">
       {category.posts.map(post => (
         <a class="row" href={withBase(post.href)} data-publish-at={publishInstant(post)}>
-          <strong>{post.title}</strong>
-          <p>{post.description}</p>
+          <div class="row-copy">
+            <div class="row-eyebrow">
+              <span class="issue-badge">{formatIssue(post.issue)}</span>
+              <span class="row-tax">{post.collection}</span>
+            </div>
+            <strong>{post.title}</strong>
+            <p>{post.description}</p>
+          </div>
           <time datetime={post.date}>{post.date}</time>
         </a>
       ))}
@@ -34,68 +48,141 @@ const withBase = (path: string) => `${base}${path.replace(/^\/+/, "")}`;
 
 <style>
   .archive {
-    padding-top: 3rem;
-    padding-bottom: 6rem;
+    padding-top: 2.8rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .page-head {
+    padding-bottom: 1.8rem;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .head-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .head-top .kicker {
+    margin: 0;
+  }
+
+  .back-link {
+    color: var(--muted);
+    font-size: 0.84rem;
+    text-decoration: none;
+    transition: color 160ms ease;
+  }
+
+  .back-link:hover {
+    color: var(--blue);
   }
 
   h1 {
-    margin: 0.5rem 0 2rem;
-    font-size: clamp(3rem, 7vw, 6rem);
-    line-height: 1;
+    margin: 0.45rem 0 0;
+    font-size: clamp(2rem, 4.2vw, 3.1rem);
+    line-height: 1.15;
+  }
+
+  .page-sub {
+    margin: 0.7rem 0 0;
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+
+  .page-sub strong {
+    color: var(--ink);
   }
 
   .list {
+    margin-top: 1.4rem;
     border-top: 1px solid var(--line);
   }
 
   .row {
+    position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 8rem;
-    gap: 0.6rem 1rem;
-    padding: 1.3rem 0;
+    grid-template-columns: minmax(0, 1fr) 6.5rem;
+    gap: 0.5rem 1.4rem;
+    align-items: start;
+    padding: 1.35rem 0.6rem;
     border-bottom: 1px solid var(--line);
     text-decoration: none;
-    transition: border-color 160ms ease;
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      padding-left 160ms ease;
+  }
+
+  .row::before {
+    position: absolute;
+    inset: 0.4rem auto 0.4rem 0;
+    width: 2.5px;
+    border-radius: 2px;
+    background: var(--blue);
+    content: "";
+    opacity: 0;
+    transition: opacity 160ms ease;
   }
 
   .row:hover {
-    border-bottom-color: color-mix(in srgb, var(--blue) 55%, transparent);
+    background: var(--blue-soft);
+    border-bottom-color: color-mix(in srgb, var(--blue) 42%, transparent);
+    padding-left: 0.95rem;
   }
 
-  .row:hover strong {
-    text-decoration: underline;
-    text-decoration-color: color-mix(in srgb, var(--blue) 45%, transparent);
-    text-underline-offset: 0.18em;
+  .row:hover::before {
+    opacity: 1;
+  }
+
+  .row-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .row-tax {
+    color: var(--muted);
+    font-size: 0.78rem;
   }
 
   .row strong {
-    font-size: 1.35rem;
-    line-height: 1.45;
+    display: block;
+    margin-top: 0.38rem;
+    font-family: var(--display);
+    font-size: 1.24rem;
+    font-weight: 700;
+    line-height: 1.42;
+    color: var(--ink);
+  }
+
+  .row:hover strong {
+    color: var(--blue);
   }
 
   .row p {
-    grid-column: 1;
-    margin: 0;
+    margin: 0.48rem 0 0;
     color: var(--muted);
-    line-height: 1.7;
+    font-size: 0.92rem;
+    line-height: 1.72;
   }
 
   .row time {
-    grid-column: 2;
-    grid-row: 1 / span 2;
+    padding-top: 0.15rem;
     color: var(--muted);
-    font-family: var(--sans);
-    font-size: 0.86rem;
+    font-size: 0.8rem;
+    text-align: right;
   }
 
   @media (max-width: 640px) {
     .row {
       grid-template-columns: minmax(0, 1fr);
+      padding: 1.15rem 0.3rem;
     }
 
     .row time {
-      grid-column: 1;
-      grid-row: auto;
+      text-align: left;
     }
   }
 </style>

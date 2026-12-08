@@ -32,8 +32,8 @@ const navItems = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" data-scheme="light" media="(prefers-color-scheme: light)" content="#f6f8f5" />
-    <meta name="theme-color" data-scheme="dark" media="(prefers-color-scheme: dark)" content="#081724" />
+    <meta name="theme-color" data-scheme="light" media="(prefers-color-scheme: light)" content="#f7f9fc" />
+    <meta name="theme-color" data-scheme="dark" media="(prefers-color-scheme: dark)" content="#08101e" />
     <script is:inline>
       (() => {
         if (window.__themeReady) return;
@@ -100,70 +100,88 @@ const navItems = [
   </head>
   <body class={pageClass}>
     <header class="site-header">
-      <a class="brand" href={base}>
-        <svg class="brand-arc" viewBox="0 0 52 28" width="48" height="26" aria-hidden="true">
-          <path d="M6 25 A 18 18 0 0 1 24 7" fill="none" stroke="var(--blue)" stroke-width="3.2" />
-          <g transform="translate(2.6 -2.4) rotate(8 34 11)">
-            <path d="M30.2 8.1 A 18 18 0 0 1 37.8 13.4" fill="none" stroke="var(--blue)" stroke-width="3" />
-          </g>
-          <g transform="translate(5.4 -1.2) rotate(16 41 20)">
-            <path d="M40.3 17.4 A 18 18 0 0 1 41.7 21.9" fill="none" stroke="var(--cyan)" stroke-width="2.4" />
-          </g>
-        </svg>
-        <span>
-          <strong>蓝破碎半圆</strong>
-          <small>ZENINEXU · 判断笔记</small>
-        </span>
-      </a>
-      <nav aria-label="主导航">
-        {navItems.map(item => (
-          <a href={withBase(item.href)} aria-current={section === item.key ? "page" : undefined}>{item.label}</a>
-        ))}
-        <a href="https://github.com/Zenine" rel="me noopener">GitHub</a>
-        <span class="wechat-nav">
-          <button class="wechat-trigger" type="button" aria-label="公众号，悬停或聚焦查看二维码">公众号</button>
-          <span class="wechat-qr" role="tooltip" aria-label="公众号二维码">
-            <img src={withBase("images/wechat-qr.jpg")} alt="公众号二维码" width="172" height="172" />
-          </span>
-        </span>
-        <button class="theme-toggle" type="button" aria-label="主题：跟随系统主题，点击切换" title="主题：跟随系统主题">
-          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-            <g class="icon icon-system">
-              <path d="M4.5 17 A 7.5 7.5 0 0 1 12 9.5" />
-              <path d="M12 9.5 A 7.5 7.5 0 0 1 19.5 17" stroke-dasharray="2.4 2.4" />
-              <line x1="3" y1="17" x2="21" y2="17" stroke-width="1.2" opacity="0.5" />
+      <div class="header-inner">
+        <a class="brand" href={base}>
+          <svg class="brand-arc" viewBox="0 0 54 28" width="46" height="24" aria-hidden="true">
+            <path class="arc-core" d="M6 25 A 18 18 0 0 1 24 7" fill="none" stroke="var(--blue)" stroke-width="3.2" />
+            <g class="arc-shard-1" transform="translate(2.6 -2.4) rotate(8 34 11)">
+              <path d="M30.2 8.1 A 18 18 0 0 1 37.8 13.4" fill="none" stroke="var(--blue)" stroke-width="2.9" />
             </g>
-            <g class="icon icon-light">
-              <circle cx="12" cy="12" r="4" />
-              <path d="M12 3.4v1.7M12 18.9v1.7M3.4 12h1.7M18.9 12h1.7M5.9 5.9l1.2 1.2M16.9 16.9l1.2 1.2M18.1 5.9l-1.2 1.2M7.1 16.9l-1.2 1.2" />
-            </g>
-            <g class="icon icon-dark">
-              <path d="M19.8 13.8 A 8.2 8.2 0 1 1 10.2 4.2 A 6.6 6.6 0 0 0 19.8 13.8 Z" />
+            <g class="arc-shard-2" transform="translate(5.4 -1.2) rotate(16 41 20)">
+              <path d="M40.3 17.4 A 18 18 0 0 1 41.7 21.9" fill="none" stroke="var(--cyan)" stroke-width="2.4" />
             </g>
           </svg>
-          <span class="theme-toggle-text">跟随</span>
-        </button>
-      </nav>
+          <span class="brand-copy">
+            <strong>蓝破碎半圆</strong>
+            <small>ZENINEXU · 判断笔记</small>
+          </span>
+        </a>
+        <nav aria-label="主导航">
+          {navItems.map(item => (
+            <a href={withBase(item.href)} aria-current={section === item.key ? "page" : undefined}>{item.label}</a>
+          ))}
+          <a href="https://github.com/Zenine" rel="me noopener">GitHub</a>
+          <span class="wechat-nav">
+            <button class="wechat-trigger" type="button" aria-label="公众号，悬停或聚焦查看二维码">公众号</button>
+            <span class="wechat-qr" role="tooltip" aria-label="公众号二维码">
+              <img src={withBase("images/wechat-qr.jpg")} alt="公众号二维码" width="172" height="172" />
+              <em>扫码关注「蓝破碎半圆」</em>
+            </span>
+          </span>
+          <button class="theme-toggle" type="button" aria-label="主题：跟随系统主题，点击切换" title="主题：跟随系统主题">
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <g class="icon icon-system">
+                <path d="M4.5 17 A 7.5 7.5 0 0 1 12 9.5" />
+                <path d="M12 9.5 A 7.5 7.5 0 0 1 19.5 17" stroke-dasharray="2.4 2.4" />
+                <line x1="3" y1="17" x2="21" y2="17" stroke-width="1.2" opacity="0.5" />
+              </g>
+              <g class="icon icon-light">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 3.4v1.7M12 18.9v1.7M3.4 12h1.7M18.9 12h1.7M5.9 5.9l1.2 1.2M16.9 16.9l1.2 1.2M18.1 5.9l-1.2 1.2M7.1 16.9l-1.2 1.2" />
+              </g>
+              <g class="icon icon-dark">
+                <path d="M19.8 13.8 A 8.2 8.2 0 1 1 10.2 4.2 A 6.6 6.6 0 0 0 19.8 13.8 Z" />
+              </g>
+            </svg>
+            <span class="theme-toggle-text">跟随</span>
+          </button>
+        </nav>
+      </div>
     </header>
     <slot />
     <footer class="site-footer">
       <div class="footer-inner">
-        <div>
-          <strong>蓝破碎半圆</strong>
-          <span>ZENINEXU · 在破碎信息里，留下判断的现场。</span>
+        <div class="footer-colophon">
+          <div class="footer-brand-row">
+            <svg viewBox="0 0 54 28" width="38" height="20" aria-hidden="true">
+              <path d="M6 25 A 18 18 0 0 1 24 7" fill="none" stroke="var(--blue)" stroke-width="3.2" />
+              <g transform="translate(2.6 -2.4) rotate(8 34 11)">
+                <path d="M30.2 8.1 A 18 18 0 0 1 37.8 13.4" fill="none" stroke="var(--blue)" stroke-width="2.9" />
+              </g>
+              <g transform="translate(5.4 -1.2) rotate(16 41 20)">
+                <path d="M40.3 17.4 A 18 18 0 0 1 41.7 21.9" fill="none" stroke="var(--cyan)" stroke-width="2.4" />
+              </g>
+            </svg>
+            <strong>蓝破碎半圆</strong>
+          </div>
+          <span class="footer-tagline">ZENINEXU · 在破碎信息里，留下判断的现场。</span>
           <span>
             <a class="footer-rss" href={withBase("rss.xml")}>订阅 RSS</a>，第一时间收到新判断。
           </span>
           <span class="footer-updated">最近更新于 {buildDate}</span>
         </div>
-        <nav aria-label="页脚导航">
-          <a href={withBase("rss.xml")}>RSS</a>
-          <a href={withBase("search/")}>检索</a>
+        <nav class="footer-nav" aria-label="页脚导航">
+          <a href={withBase("articles/")}>文章</a>
           <a href={withBase("categories/")}>分类</a>
+          <a href={withBase("collections/")}>合集</a>
+          <a href={withBase("search/")}>检索</a>
+          <a href={withBase("rss.xml")}>RSS</a>
           <a href="https://github.com/Zenine" rel="me noopener">GitHub</a>
         </nav>
         <div class="footer-qr">
-          <img src={withBase("images/wechat-qr.jpg")} alt="公众号二维码" width="96" height="96" loading="lazy" />
+          <div class="footer-qr-frame">
+            <img src={withBase("images/wechat-qr.jpg")} alt="公众号二维码" width="96" height="96" loading="lazy" />
+          </div>
           <span>扫码关注公众号</span>
         </div>
       </div>
@@ -177,58 +195,93 @@ const navItems = [
 <style is:global>
   :root {
     color-scheme: light;
-    --paper: #f6f8f5;
-    --ink: #121820;
-    --muted: #5c6670;
-    --line: rgba(18, 24, 32, 0.14);
-    --grid: rgba(18, 24, 32, 0.032);
-    --card: rgba(250, 251, 249, 0.92);
-    --card-solid: #fbfcfa;
+    --paper: #f7f9fc;
+    --paper-subtle: #eef3f9;
+    --ink: #0f172a;
+    --ink-soft: #263348;
+    --muted: #5b687c;
+    --line: rgba(15, 23, 42, 0.11);
+    --line-strong: rgba(15, 23, 42, 0.24);
+    --grid: rgba(18, 104, 243, 0.045);
+    --card: rgba(255, 255, 255, 0.86);
+    --card-solid: #ffffff;
+    --header-bg: rgba(247, 249, 252, 0.84);
     --blue: #1268f3;
-    --cyan: #5cd6e8;
-    --deep: #081724;
-    --footer-ink: #e9eef4;
-    --shadow-feature: 0 18px 42px rgba(26, 39, 47, 0.055);
-    --shadow-hover: 0 12px 30px rgba(8, 23, 36, 0.09);
-    --shadow-qr: 0 16px 38px rgba(10, 27, 46, 0.18);
-    --serif: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, "SimSun", serif;
-    --sans: "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
-    --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+    --blue-soft: rgba(18, 104, 243, 0.085);
+    --cyan: #38bdf8;
+    --deep: #0b132b;
+    --cover-stage: #0b132b;
+    --code-bg: #0b132b;
+    --code-ink: #e2e8f0;
+    --footer-ink: #e8eef7;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --shadow-header: 0 8px 24px rgba(11, 19, 43, 0.055);
+    --shadow-feature: 0 20px 46px rgba(11, 19, 43, 0.085);
+    --shadow-hover: 0 14px 32px rgba(11, 19, 43, 0.09);
+    --shadow-qr: 0 18px 42px rgba(11, 19, 43, 0.18);
+    --display: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+    --serif: var(--display);
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace;
     --arc-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 11'%3E%3Cpath d='M2 11 A 9 9 0 0 1 11 2' fill='none' stroke='%231268f3' stroke-width='2.4'/%3E%3Cg transform='translate(1.6 -1.2) rotate(10 17 5)'%3E%3Cpath d='M15.5 3.2 A 9 9 0 0 1 19.2 7.2' fill='none' stroke='%231268f3' stroke-width='2.4'/%3E%3C/g%3E%3C/svg%3E");
     --max: 1120px;
   }
 
   [data-theme="dark"] {
     color-scheme: dark;
-    --paper: #0a1522;
-    --ink: #e6ecf2;
-    --muted: #93a1ae;
-    --line: rgba(230, 236, 242, 0.15);
-    --grid: rgba(230, 236, 242, 0.045);
-    --card: rgba(17, 29, 43, 0.92);
-    --card-solid: #101d2b;
-    --blue: #4f8dff;
-    --shadow-feature: 0 18px 42px rgba(0, 0, 0, 0.4);
-    --shadow-hover: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 20px color-mix(in srgb, var(--blue) 16%, transparent);
-    --shadow-qr: 0 16px 38px rgba(0, 0, 0, 0.6);
-    --arc-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 11'%3E%3Cpath d='M2 11 A 9 9 0 0 1 11 2' fill='none' stroke='%234f8dff' stroke-width='2.4'/%3E%3Cg transform='translate(1.6 -1.2) rotate(10 17 5)'%3E%3Cpath d='M15.5 3.2 A 9 9 0 0 1 19.2 7.2' fill='none' stroke='%234f8dff' stroke-width='2.4'/%3E%3C/g%3E%3C/svg%3E");
+    --paper: #08101e;
+    --paper-subtle: #0f1b2e;
+    --ink: #edf2f8;
+    --ink-soft: #cfd9e6;
+    --muted: #8b9db5;
+    --line: rgba(226, 236, 248, 0.12);
+    --line-strong: rgba(226, 236, 248, 0.25);
+    --grid: rgba(82, 148, 255, 0.065);
+    --card: rgba(15, 27, 46, 0.78);
+    --card-solid: #0f1b2e;
+    --header-bg: rgba(8, 16, 30, 0.84);
+    --blue: #5294ff;
+    --blue-soft: rgba(82, 148, 255, 0.14);
+    --cyan: #5cd6e8;
+    --deep: #050a14;
+    --cover-stage: #0b132b;
+    --code-bg: #050a14;
+    --code-ink: #e2e8f0;
+    --shadow-header: 0 10px 28px rgba(0, 0, 0, 0.45);
+    --shadow-feature: 0 22px 50px rgba(0, 0, 0, 0.48);
+    --shadow-hover: 0 16px 38px rgba(0, 0, 0, 0.55), 0 0 20px color-mix(in srgb, var(--blue) 16%, transparent);
+    --shadow-qr: 0 18px 44px rgba(0, 0, 0, 0.65);
+    --arc-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 11'%3E%3Cpath d='M2 11 A 9 9 0 0 1 11 2' fill='none' stroke='%235294ff' stroke-width='2.4'/%3E%3Cg transform='translate(1.6 -1.2) rotate(10 17 5)'%3E%3Cpath d='M15.5 3.2 A 9 9 0 0 1 19.2 7.2' fill='none' stroke='%235294ff' stroke-width='2.4'/%3E%3C/g%3E%3C/svg%3E");
   }
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       color-scheme: dark;
-      --paper: #0a1522;
-      --ink: #e6ecf2;
-      --muted: #93a1ae;
-      --line: rgba(230, 236, 242, 0.15);
-      --grid: rgba(230, 236, 242, 0.045);
-      --card: rgba(17, 29, 43, 0.92);
-      --card-solid: #101d2b;
-      --blue: #4f8dff;
-      --shadow-feature: 0 18px 42px rgba(0, 0, 0, 0.4);
-      --shadow-hover: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 20px color-mix(in srgb, var(--blue) 16%, transparent);
-      --shadow-qr: 0 16px 38px rgba(0, 0, 0, 0.6);
-      --arc-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 11'%3E%3Cpath d='M2 11 A 9 9 0 0 1 11 2' fill='none' stroke='%234f8dff' stroke-width='2.4'/%3E%3Cg transform='translate(1.6 -1.2) rotate(10 17 5)'%3E%3Cpath d='M15.5 3.2 A 9 9 0 0 1 19.2 7.2' fill='none' stroke='%234f8dff' stroke-width='2.4'/%3E%3C/g%3E%3C/svg%3E");
+      --paper: #08101e;
+      --paper-subtle: #0f1b2e;
+      --ink: #edf2f8;
+      --ink-soft: #cfd9e6;
+      --muted: #8b9db5;
+      --line: rgba(226, 236, 248, 0.12);
+      --line-strong: rgba(226, 236, 248, 0.25);
+      --grid: rgba(82, 148, 255, 0.065);
+      --card: rgba(15, 27, 46, 0.78);
+      --card-solid: #0f1b2e;
+      --header-bg: rgba(8, 16, 30, 0.84);
+      --blue: #5294ff;
+      --blue-soft: rgba(82, 148, 255, 0.14);
+      --cyan: #5cd6e8;
+      --deep: #050a14;
+      --cover-stage: #0b132b;
+      --code-bg: #050a14;
+      --code-ink: #e2e8f0;
+      --shadow-header: 0 10px 28px rgba(0, 0, 0, 0.45);
+      --shadow-feature: 0 22px 50px rgba(0, 0, 0, 0.48);
+      --shadow-hover: 0 16px 38px rgba(0, 0, 0, 0.55), 0 0 20px color-mix(in srgb, var(--blue) 16%, transparent);
+      --shadow-qr: 0 18px 44px rgba(0, 0, 0, 0.65);
+      --arc-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 11'%3E%3Cpath d='M2 11 A 9 9 0 0 1 11 2' fill='none' stroke='%235294ff' stroke-width='2.4'/%3E%3Cg transform='translate(1.6 -1.2) rotate(10 17 5)'%3E%3Cpath d='M15.5 3.2 A 9 9 0 0 1 19.2 7.2' fill='none' stroke='%235294ff' stroke-width='2.4'/%3E%3C/g%3E%3C/svg%3E");
     }
   }
 
@@ -239,111 +292,179 @@ const navItems = [
   html {
     background: var(--paper);
     color: var(--ink);
-    font-family: var(--serif);
+    font-family: var(--sans);
     text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   body {
+    position: relative;
     margin: 0;
     min-height: 100vh;
+    background: var(--paper);
+    overflow-x: clip;
+  }
+
+  /* 顶部局部蓝图坐标网格与微光：向下柔和淡出，保证长文阅读区纯净无干扰 */
+  body::before {
+    position: absolute;
+    inset: 0 0 auto 0;
+    z-index: -1;
+    height: min(680px, 76vh);
+    pointer-events: none;
+    content: "";
     background:
-      linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 34px 34px,
-      linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 34px 34px,
-      radial-gradient(circle at 16% 0%, color-mix(in srgb, var(--blue) 12%, transparent), transparent 28rem),
-      radial-gradient(circle at 92% 18%, color-mix(in srgb, var(--cyan) 10%, transparent), transparent 24rem),
-      var(--paper);
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 36px 36px,
+      linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 36px 36px,
+      radial-gradient(ellipse 60% 52% at 14% 0%, color-mix(in srgb, var(--blue) 11%, transparent), transparent 72%),
+      radial-gradient(ellipse 46% 42% at 88% 12%, color-mix(in srgb, var(--cyan) 9%, transparent), transparent 68%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 42%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 42%, transparent 100%);
   }
 
   ::selection {
     background: color-mix(in srgb, var(--blue) 88%, var(--ink));
-    color: #fff;
+    color: var(--card-solid);
   }
 
   :focus-visible {
     outline: 2px solid var(--blue);
     outline-offset: 3px;
+    border-radius: 3px;
   }
 
   a {
     color: inherit;
-    text-decoration-color: color-mix(in srgb, var(--blue) 45%, transparent);
+    text-decoration-color: color-mix(in srgb, var(--blue) 42%, transparent);
     text-decoration-thickness: 1px;
-    text-underline-offset: 0.18em;
+    text-underline-offset: 0.2em;
   }
 
   img {
     display: block;
     max-width: 100%;
+    height: auto;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--display);
+    font-weight: 700;
+    letter-spacing: -0.015em;
   }
 
   .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+    background: var(--header-bg);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    backdrop-filter: blur(14px) saturate(150%);
+    transition:
+      border-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  body.is-scrolled .site-header {
+    border-bottom-color: var(--line);
+    box-shadow: var(--shadow-header);
+  }
+
+  .header-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
     max-width: var(--max);
     margin: 0 auto;
-    padding: 1.3rem 1.2rem;
+    padding: 0.92rem 1.4rem;
   }
 
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.72rem;
     text-decoration: none;
   }
 
   .brand-arc {
     flex: none;
+    overflow: visible;
   }
 
-  .brand strong,
-  .brand small {
+  @media (prefers-reduced-motion: no-preference) {
+    .brand-arc .arc-shard-1,
+    .brand-arc .arc-shard-2 {
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .brand:hover .arc-shard-1 {
+      transform: translate(4.2px, -3.2px) rotate(11deg);
+    }
+
+    .brand:hover .arc-shard-2 {
+      transform: translate(7.8px, -1.8px) rotate(22deg);
+    }
+  }
+
+  .brand-copy strong,
+  .brand-copy small {
     display: block;
-    line-height: 1.1;
+    line-height: 1.15;
   }
 
-  .brand strong {
-    font-size: 1rem;
+  .brand-copy strong {
+    font-family: var(--display);
+    font-size: 1.04rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
   }
 
-  .brand small,
-  nav a {
+  .brand-copy small {
+    margin-top: 0.14rem;
     color: var(--muted);
-    font-family: var(--sans);
-    font-size: 0.82rem;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
   }
 
-  nav {
+  .site-header nav {
     display: flex;
-    gap: 1rem;
+    gap: 0.35rem;
     align-items: center;
-  }
-
-  nav a {
-    text-decoration: none;
-    transition: color 160ms ease;
-  }
-
-  nav a:hover {
-    color: var(--blue);
   }
 
   .site-header nav a {
     position: relative;
-    padding-bottom: 0.35rem;
+    padding: 0.4rem 0.68rem;
+    border-radius: var(--radius-sm);
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+      color 160ms ease,
+      background-color 160ms ease;
+  }
+
+  .site-header nav a:hover {
+    color: var(--ink);
+    background: var(--blue-soft);
   }
 
   .site-header nav a::after {
     position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 1.05em;
-    height: 0.52em;
-    background: var(--arc-tick) no-repeat left center / contain;
+    bottom: 0.1rem;
+    left: 50%;
+    width: 0.95em;
+    height: 0.45em;
+    background: var(--arc-tick) no-repeat center / contain;
     content: "";
     opacity: 0;
-    transform: translateX(-0.35em);
+    transform: translateX(-50%) translateY(2px);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -354,15 +475,14 @@ const navItems = [
     }
   }
 
-  .site-header nav a:hover::after,
-  .site-header nav a[aria-current="page"]::after {
-    opacity: 1;
-    transform: none;
-  }
-
   .site-header nav a[aria-current="page"] {
     color: var(--blue);
-    font-weight: 700;
+    font-weight: 600;
+  }
+
+  .site-header nav a[aria-current="page"]::after {
+    opacity: 1;
+    transform: translateX(-50%);
   }
 
   .theme-toggle {
@@ -371,23 +491,27 @@ const navItems = [
     justify-content: center;
     gap: 0.34rem;
     min-width: 4.1rem;
-    height: 2rem;
-    padding: 0 0.62rem;
+    height: 1.95rem;
+    margin-left: 0.35rem;
+    padding: 0 0.65rem;
     border: 1px solid var(--line);
     border-radius: 999px;
     background: var(--card);
     color: var(--muted);
     font-family: var(--sans);
-    font-size: 0.78rem;
+    font-size: 0.76rem;
+    font-weight: 500;
     line-height: 1;
     cursor: pointer;
     transition:
       border-color 160ms ease,
-      color 160ms ease;
+      color 160ms ease,
+      background-color 160ms ease;
   }
 
   .theme-toggle:hover {
-    border-color: color-mix(in srgb, var(--blue) 55%, transparent);
+    border-color: color-mix(in srgb, var(--blue) 52%, transparent);
+    background: var(--blue-soft);
     color: var(--blue);
   }
 
@@ -422,43 +546,49 @@ const navItems = [
     position: absolute;
     top: 100%;
     right: 0;
-    width: 12rem;
-    height: 0.8rem;
+    width: 12.5rem;
+    height: 0.85rem;
     content: "";
   }
 
   /* 公众号没有长期网页地址,只有二维码。这里用按钮而非链接:
      既保持导航视觉一致,又可聚焦,让键盘用户也能通过 :focus-within 唤出二维码。 */
   .wechat-trigger {
-    padding: 0;
+    padding: 0.4rem 0.68rem;
     border: 0;
+    border-radius: var(--radius-sm);
     background: none;
     color: var(--muted);
     font-family: var(--sans);
-    font-size: 0.82rem;
+    font-size: 0.85rem;
+    font-weight: 500;
     line-height: inherit;
     cursor: pointer;
-    transition: color 160ms ease;
+    transition:
+      color 160ms ease,
+      background-color 160ms ease;
   }
 
   .wechat-trigger:hover {
+    background: var(--blue-soft);
     color: var(--blue);
   }
 
   .wechat-qr {
     position: absolute;
-    top: calc(100% + 0.75rem);
+    top: calc(100% + 0.7rem);
     right: 0;
-    z-index: 10;
-    width: 12rem;
-    padding: 0.6rem;
+    z-index: 50;
+    width: 12.5rem;
+    padding: 0.7rem;
     border: 1px solid var(--line);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     background: var(--card-solid);
     box-shadow: var(--shadow-qr);
+    text-align: center;
     opacity: 0;
     pointer-events: none;
-    transform: translateY(-0.25rem);
+    transform: translateY(-0.3rem);
     transition:
       opacity 160ms ease,
       transform 160ms ease;
@@ -466,10 +596,10 @@ const navItems = [
 
   .wechat-qr::before {
     position: absolute;
-    top: -0.45rem;
-    right: 1.1rem;
-    width: 0.8rem;
-    height: 0.8rem;
+    top: -0.42rem;
+    right: 1.35rem;
+    width: 0.78rem;
+    height: 0.78rem;
     border-top: 1px solid var(--line);
     border-left: 1px solid var(--line);
     background: var(--card-solid);
@@ -480,7 +610,15 @@ const navItems = [
   .wechat-qr img {
     width: 100%;
     height: auto;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
+  }
+
+  .wechat-qr em {
+    display: block;
+    margin-top: 0.48rem;
+    color: var(--muted);
+    font-style: normal;
+    font-size: 0.74rem;
   }
 
   .wechat-nav:hover .wechat-qr,
@@ -493,24 +631,38 @@ const navItems = [
   .wrap {
     max-width: var(--max);
     margin: 0 auto;
-    padding: 0 1.2rem;
+    padding: 0 1.4rem;
   }
 
   .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
     color: var(--blue);
-    font-family: var(--sans);
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0;
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
   .kicker::before {
     display: inline-block;
-    width: 1em;
-    height: 0.52em;
-    margin-right: 0.45em;
+    width: 1.05em;
+    height: 0.54em;
     background: var(--arc-tick) no-repeat center / contain;
     content: "";
+  }
+
+  .issue-badge {
+    display: inline-flex;
+    align-items: center;
+    color: var(--blue);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.06em;
   }
 
   time,
@@ -522,7 +674,7 @@ const navItems = [
   /* 滚动显现：仅 JS 可用且未声明减少动态时先隐藏，避免无 JS 环境内容不可见 */
   html.js [data-reveal] {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(14px);
   }
 
   html.js [data-reveal].revealed {
@@ -533,8 +685,8 @@ const navItems = [
   @media (prefers-reduced-motion: no-preference) {
     html.js [data-reveal] {
       transition:
-        opacity 420ms ease,
-        transform 420ms ease;
+        opacity 460ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
     }
   }
 
@@ -554,13 +706,17 @@ const navItems = [
     justify-content: center;
     padding: 4vmin;
     background: color-mix(in srgb, var(--deep) 92%, transparent);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
     cursor: zoom-out;
   }
 
   .lightbox img {
     max-width: 92vw;
     max-height: 92vh;
-    border: 1px solid var(--line);
+    border: 1px solid color-mix(in srgb, var(--footer-ink) 16%, transparent);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-feature);
     object-fit: contain;
   }
 
@@ -569,78 +725,154 @@ const navItems = [
   }
 
   .site-footer {
-    margin-top: 4rem;
-    background: var(--deep);
+    position: relative;
+    margin-top: 5.5rem;
+    border-top: 2px solid var(--blue);
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--cyan) 5%, transparent) 1px, transparent 1px) 0 0 / 36px 36px,
+      linear-gradient(color-mix(in srgb, var(--cyan) 5%, transparent) 1px, transparent 1px) 0 0 / 36px 36px,
+      var(--deep);
     color: var(--footer-ink);
   }
 
   .footer-inner {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 1.5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) auto auto;
+    align-items: start;
+    gap: 2.2rem 3rem;
     max-width: var(--max);
     margin: 0 auto;
-    padding: 2.6rem 1.2rem;
+    padding: 3.2rem 1.4rem 3.4rem;
   }
 
-  .site-footer strong,
-  .site-footer span {
+  .footer-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .site-footer strong {
+    font-family: var(--display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+
+  .footer-colophon span {
     display: block;
+    margin-top: 0.5rem;
+    color: color-mix(in srgb, var(--footer-ink) 68%, transparent);
+    font-family: var(--sans);
+    font-size: 0.88rem;
+    line-height: 1.65;
   }
 
-  .site-footer span {
-    margin-top: 0.35rem;
-    color: color-mix(in srgb, var(--footer-ink) 62%, transparent);
-    font-family: var(--sans);
-    font-size: 0.86rem;
+  .footer-tagline {
+    margin-top: 0.8rem !important;
+    color: color-mix(in srgb, var(--footer-ink) 86%, transparent) !important;
   }
 
   .site-footer .footer-rss {
     color: var(--cyan);
-    text-decoration-color: color-mix(in srgb, var(--cyan) 45%, transparent);
+    font-weight: 500;
+    text-decoration-color: color-mix(in srgb, var(--cyan) 48%, transparent);
   }
 
   .site-footer .footer-updated {
+    margin-top: 1.1rem;
+    color: color-mix(in srgb, var(--footer-ink) 48%, transparent);
     font-family: var(--mono);
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-variant-numeric: tabular-nums;
   }
 
-  .site-footer nav a {
-    color: color-mix(in srgb, var(--footer-ink) 74%, transparent);
+  .footer-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(4.5rem, auto));
+    gap: 0.6rem 1.8rem;
+    align-content: start;
+    padding-top: 0.15rem;
   }
 
-  .site-footer nav a:hover {
+  .footer-nav a {
+    color: color-mix(in srgb, var(--footer-ink) 74%, transparent);
+    font-family: var(--sans);
+    font-size: 0.86rem;
+    text-decoration: none;
+    transition: color 160ms ease;
+  }
+
+  .footer-nav a:hover {
     color: var(--cyan);
   }
 
+  .footer-qr {
+    text-align: center;
+  }
+
+  .footer-qr-frame {
+    display: inline-block;
+    padding: 0.35rem;
+    border-radius: var(--radius-md);
+    background: var(--footer-ink);
+  }
+
   .footer-qr img {
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
   }
 
   .footer-qr span {
     display: block;
-    margin-top: 0.5rem;
-    color: color-mix(in srgb, var(--footer-ink) 62%, transparent);
+    margin-top: 0.55rem;
+    color: color-mix(in srgb, var(--footer-ink) 64%, transparent);
     font-family: var(--sans);
-    font-size: 0.78rem;
+    font-size: 0.76rem;
+  }
+
+  @media (max-width: 780px) {
+    .footer-inner {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .footer-nav {
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(3, minmax(0, auto));
+      justify-content: start;
+      gap: 0.65rem 1.4rem;
+      padding-top: 0;
+    }
   }
 
   @media (max-width: 640px) {
-    .site-header {
+    .header-inner {
       align-items: flex-start;
       flex-direction: column;
-      padding-top: 1rem;
+      gap: 0.7rem;
+      padding: 0.85rem 1.1rem;
     }
 
-    nav,
-    .footer-inner {
+    .wrap {
+      padding: 0 1.1rem;
+    }
+
+    .site-header nav {
       flex-wrap: wrap;
+      gap: 0.2rem;
+      margin-left: -0.5rem;
+    }
+
+    .site-header nav a,
+    .wechat-trigger {
+      padding: 0.35rem 0.52rem;
     }
 
     .footer-inner {
-      flex-direction: column;
+      grid-template-columns: 1fr;
+      padding: 2.5rem 1.1rem;
+    }
+
+    .footer-qr {
+      text-align: left;
     }
 
     .wechat-qr {
@@ -650,7 +882,7 @@ const navItems = [
 
     .wechat-qr::before {
       right: auto;
-      left: 1.1rem;
+      left: 1.2rem;
     }
   }
 </style>
