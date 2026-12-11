@@ -16,6 +16,21 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    issue: 164,
+    title: "医疗大模型没有护城河，医院换不动的到底是什么？",
+    href: "/articles/medical-llm-no-moat-his/",
+    date: "2026-12-11",
+    publishAt: "2026-12-11T08:45:00+08:00",
+    category: "AI 与工程",
+    categorySlug: "ai-engineering",
+    collection: "医疗 AI",
+    collectionSlug: "medical-ai",
+    description: "千亿参数的医疗模型开源了，医院机房却装不下。装得下的模型，几家厂商都能用。下一轮招标时，院长真想换一家，最难换掉的是什么？",
+    tags: ["AI", "医疗AI", "护城河", "HIS", "电子病历"],
+    cover: "/images/164-medical-ai-real-moats-cover.webp",
+    wechat: "https://mp.weixin.qq.com/s/GxiITYvFoOfRtA7kHU5xkw",
+  },
+  {
     issue: 165,
     title: "OpenAI 和 Anthropic 突然联手，把发现秘密的大模型“灭口”了",
     href: "/articles/openai-anthropic-pqc-blackbox/",
@@ -44,6 +59,21 @@ export const posts: Post[] = [
     tags: ["AI", "医疗AI", "DRG", "DIP", "病案质控"],
     cover: "/images/090-drg3-hospital-billing-ai-cover.webp",
     wechat: "https://mp.weixin.qq.com/s/8U7M6_IRUusF04xP1pleRQ",
+  },
+  {
+    issue: 162,
+    title: "为什么大厂做医疗 AI，都在绕开医保？",
+    href: "/articles/medical-ai-bypass-insurance/",
+    date: "2026-12-03",
+    publishAt: "2026-12-03T20:38:00+08:00",
+    category: "AI 与工程",
+    categorySlug: "ai-engineering",
+    collection: "医疗 AI",
+    collectionSlug: "medical-ai",
+    description: "全国基本医保一年支出超 3 万亿元，蚂蚁阿福、京东健康等大厂做医疗 AI 却集体绕着医院走，把产品全铺在围墙外面。真是因为医院招投标太慢、老系统难接，还是背后另有一本算不平的商业账？",
+    tags: ["AI", "医疗AI", "DRG", "DIP", "医保支付改革"],
+    cover: "/images/162-drg-pricing-gate-cover.webp",
+    wechat: "https://mp.weixin.qq.com/s/x0y6ZbdE8ZzRFBmttuWF0w",
   },
   {
     issue: 98,
