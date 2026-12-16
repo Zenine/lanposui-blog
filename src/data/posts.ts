@@ -16,6 +16,21 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    issue: 163,
+    title: "医院装得上大模型，为什么养不起自建智能体？",
+    href: "/articles/hospital-inhouse-agent-maintenance/",
+    date: "2026-12-15",
+    publishAt: "2026-12-15T21:01:00+08:00",
+    category: "AI 与工程",
+    categorySlug: "ai-engineering",
+    collection: "医疗 AI",
+    collectionSlug: "medical-ai",
+    description: "去年抢着把 DeepSeek 拉回机房，今年各家医院又卷起自建智能体，两周就能搭出能演示的工具。可美国医疗体系刚晒出 2026 年账单：六成机构自研停维过半，全面生产仅 12%。一上线，到底养不起什么？",
+    tags: ["AI", "医疗AI", "医院信息化", "智能体", "运维底座"],
+    cover: "/images/163-hospital-inhouse-ai-decay-cover.webp",
+    wechat: "https://mp.weixin.qq.com/s/ANK0NbG2Xk8CL1txFDU7Sw",
+  },
+  {
     issue: 164,
     title: "医疗大模型没有护城河，医院换不动的到底是什么？",
     href: "/articles/medical-llm-no-moat-his/",
