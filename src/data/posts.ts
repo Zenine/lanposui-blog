@@ -16,6 +16,21 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    issue: 167,
+    title: "大模型越强，HIS 厂商更赚钱还是更亏钱？",
+    href: "/articles/his-vendor-ai-second-hospital/",
+    date: "2026-12-17",
+    publishAt: "2026-12-17T08:00:00+08:00",
+    category: "AI 与工程",
+    categorySlug: "ai-engineering",
+    collection: "医疗 AI",
+    collectionSlug: "medical-ai",
+    description: "DeepSeek、Qwen 把模型推理打成白菜价，国内不少握着几百家医院接口的 HIS 厂商，接了大模型却还在亏钱。写病历和归档核对怎么选？为什么第一家三甲的中标喜报作不了数，盈亏全看第二家医院？",
+    tags: ["医疗AI", "HIS", "商业模式", "病案质控", "跨院复用"],
+    cover: "/images/167-his-second-hospital-cover.webp",
+    wechat: "https://mp.weixin.qq.com/s/fVWJXjFo8bmZB9ejfIjtrQ",
+  },
+  {
     issue: 163,
     title: "医院装得上大模型，为什么养不起自建智能体？",
     href: "/articles/hospital-inhouse-agent-maintenance/",
