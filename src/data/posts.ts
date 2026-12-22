@@ -181,6 +181,7 @@ export const posts: Post[] = [
     description:
       "部署不等于付费，试点不等于收入。医疗 AI 的持续预算，最终取决于它能否守住医院的结算与合规防线。",
     cover: "/images/078-medical-ai-hospital-budget-cover.webp",
+    wechat: "https://mp.weixin.qq.com/s/qYTJpq9FQkLkT3G4dYrw_A",
   },
   {
     issue: 150,
@@ -232,7 +233,7 @@ export const posts: Post[] = [
   },
   {
     issue: 77,
-    title: "医疗大模型高分之后,为什么还不能直接用?",
+    title: "医疗大模型高分之后，为什么还不能直接用？",
     href: "/articles/medical-ai-benchmark/",
     date: "2026-08-22",
     publishAt: "2026-08-22T12:53:28+08:00",
