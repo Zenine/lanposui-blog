@@ -2,6 +2,7 @@
 
 ## 搜索引擎提交（需本人登录）
 
+- [ ] 2026-12-22 搜索引擎后台登录登记与 Sitemap 刷新（IndexNow 自动推送已在 `.github/workflows/deploy.yml` 上线并覆盖 Bing/Yandex，每次部署返回 `HTTP 202`）：① 登录 Google Search Console 确认 `https://zenine.github.io/lanposui-blog/sitemap-index.xml`（及 `sitemap-0.xml`）抓取正常，并为近期新增/更新的 `162`、`090`、`165`、`164`、`163`、`167` 及重修的 `077`、`078`、`092` 请求编入或刷新索引；② 登录 Bing Webmaster Tools 完成站点认领并手动绑定一次 `sitemap-index.xml`。验证：两后台均显示 sitemap 状态正常且新文章已编入索引。
 - [ ] 090 搜索引擎提交：部署后确认 sitemap 包含 `/articles/hospital-ai-billing-quality/`，在 Search Console 请求编入索引。验证：网址检查显示已编入索引。
 
 - [ ] 098 搜索引擎提交：2026-12-03 已推送且 sitemap 含新 URL。下一步：Search Console 刷新 sitemap，请求 `https://zenine.github.io/lanposui-blog/articles/medical-ai-scribe-roi/` 编入索引；Bing 已启用则同步提交 sitemap。验证：网址检查显示已编入索引。
