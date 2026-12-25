@@ -8,7 +8,7 @@
 
 ## 内容待补
 
-- [ ] 第 078 期公众号正式链接回填：作者从后台提供 `https://mp.weixin.qq.com/s/...` 后，同步 `src/content/articles/medical-ai-hospital-budget.md`、`src/data/posts.ts` 与 `writing-craft/docs/publishing/正式发布跟踪清单.md`；首发时间 2026-09-15 19:00 已记录。验证：`npm test`。
+- [x] 第 078 期公众号正式链接已核验齐备（`https://mp.weixin.qq.com/s/qYTJpq9FQkLkT3G4dYrw_A`，实测首发 `2026-09-15 19:01`），双仓均已回填。
 
 ## 跨库遗留（修在 writing-craft）
 
