@@ -12,9 +12,7 @@
 
 ## 跨库遗留（修在 writing-craft）
 
-- [ ] 「正文以公众号版为准」规则尚未写进 `writing-craft/AGENTS.md`，需按对方库 PR 流程补。
-- [ ] `writing-craft/docs/publishing/正式发布跟踪清单.md` 第 39 行第 108 期仍是「状态待补账」，需在对方库结清。
-- [ ] `writing-craft` 侧 6 个文件仍写旧 slug `077-medical-ai-benchmark`（`docs/publishing/正式发布跟踪清单.md`、`文章永久期号清单.md`、`选题看板.md`、`process-archive/077-*.md`、`drafts/00-发布队列.md`、`published/2026-08-23-*.md`）；重定向下仍可达。验证：`grep -rn '077-medical-ai-benchmark' ~/github/writing-craft --include='*.md'` 为空。
+- [x] 2026-12-25 核实三项跨库遗留均已结清：① `writing-craft/AGENTS.md` 已固化「公开正文唯一事实源 = 公众号已发版」；② `正式发布跟踪清单.md` 第 108 期已归档并回填双端链接；③ `077` 旧文章 URL slug 已全库清零（仅余 `images/077-medical-ai-benchmark-cover.webp` 封面文件名）。
 
 ## 暂缓（有明确决策）
 
