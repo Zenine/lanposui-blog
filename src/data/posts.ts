@@ -16,6 +16,21 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    issue: 178,
+    title: "“大睡理论”照进现实：宇树等来东风，医疗软件谁在清零？",
+    href: "/articles/great-sleep-unitree-medical-software/",
+    date: "2026-12-24",
+    publishAt: "2026-12-24T20:10:00+08:00",
+    category: "AI 与工程",
+    categorySlug: "ai-engineering",
+    collection: "医疗 AI",
+    collectionSlug: "medical-ai",
+    description: "宇树刚因拿 35 亿元买存单被质疑“不烧大模型是在躺平”，转眼开源社区就把 OpenAI 新工具接进宇树机器人完成了操控。当 AI 开始接管对自身的改造升级，为什么有人按兵不动醒来接住东风，有人加班赶工醒来却是存量清零？",
+    tags: ["AI战略", "大睡理论", "宇树科技", "医疗软件", "HIS"],
+    cover: "/images/178-hibernation-rsi-strategy-cover.webp",
+    wechat: "https://mp.weixin.qq.com/s/lr-L0v1igT_me4-HwVcZNA",
+  },
+  {
     issue: 167,
     title: "大模型越强，HIS 厂商更赚钱还是更亏钱？",
     href: "/articles/his-vendor-ai-second-hospital/",
