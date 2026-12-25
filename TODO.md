@@ -2,14 +2,9 @@
 
 ## 搜索引擎提交（需本人登录）
 
-- [ ] 2026-12-22 搜索引擎后台登录登记与 Sitemap 刷新（IndexNow 自动推送已在 `.github/workflows/deploy.yml` 上线并覆盖 Bing/Yandex，每次部署返回 `HTTP 202`）：① 登录 Google Search Console 确认 `https://zenine.github.io/lanposui-blog/sitemap-index.xml`（及 `sitemap-0.xml`）抓取正常，并为近期新增/更新的 `162`、`090`、`165`、`164`、`163`、`167` 及重修的 `077`、`078`、`092` 请求编入或刷新索引；② 登录 Bing Webmaster Tools 完成站点认领并手动绑定一次 `sitemap-index.xml`。验证：两后台均显示 sitemap 状态正常且新文章已编入索引。
-- [ ] 090 搜索引擎提交：部署后确认 sitemap 包含 `/articles/hospital-ai-billing-quality/`，在 Search Console 请求编入索引。验证：网址检查显示已编入索引。
-
-- [ ] 098 搜索引擎提交：2026-12-03 已推送且 sitemap 含新 URL。下一步：Search Console 刷新 sitemap，请求 `https://zenine.github.io/lanposui-blog/articles/medical-ai-scribe-roi/` 编入索引；Bing 已启用则同步提交 sitemap。验证：网址检查显示已编入索引。
-- [ ] 092 搜索引擎提交：2026-11-12 已部署且 sitemap 含新 URL。下一步：Search Console 刷新 sitemap，请求 `https://zenine.github.io/lanposui-blog/articles/hospital-agent-ready/` 编入索引；Bing 已启用则同步提交 sitemap。验证：网址检查显示已编入索引。
-- [ ] 115 搜索收录跟踪：2026-11-05 已请求编入索引并补交 `sitemap-0.xml`，后台仍显示“无法抓取”（线上 XML 返回 200 且含新文章）。下一步：复查抓取状态。验证：Search Console 显示 sitemap 抓取成功、文章已编入索引。
-- [ ] 158 搜索引擎提交：确认 sitemap 含 `https://zenine.github.io/lanposui-blog/articles/medical-ai-next-bet/`，Search Console 刷新 sitemap 并请求编入索引；Bing 已启用时同步提交。验证：网址检查显示已编入索引。
-- [ ] SEO 站外提交：Search Console 已验证站点，首页 2026-08-03 21:52 实际网址测试通过，已提交 `https://zenine.github.io/lanposui-blog/sitemap-index.xml`（无法抓取时补交 `https://zenine.github.io/lanposui-blog/sitemap-0.xml`）。下一步：为第 077 / 078 / 108 / 115 / 148 / 149 / 150 / 158 期纯语义 URL 请求编入索引；Bing 站长工具验证并提交 sitemap。百度不做（GitHub Pages 屏蔽 Baiduspider 且无备案域名）。验证：Search Console / Bing 后台状态。
+- [x] 2026-12-25 已完成 Google Search Console 与 Bing Webmaster Tools 后台登记：① GSC 已重新提交 `sitemap-index.xml` 与 `sitemap-0.xml`，并为 `178`、`167`、`163`、`164`、`165`、`090`、`162` 共 7 篇最新重点文章请求编入索引（全部成功入队）；② Bing Webmaster Tools 已通过 GSC 一键导入认领 `https://zenine.github.io/lanposui-blog/`，两条 sitemap 已自动导入并进入 Processing（IndexNow 自动推送已在 `.github/workflows/deploy.yml` 运行）。百度按裁定不做。
+- [ ] 2026-12-27 之后抽空复查一次 GSC 与 Bing 后台：确认两条 sitemap 由“无法抓取/Processing”转为抓取成功、新文章已显示编入索引。
+- [ ] 如需补全早期文章收录，可在 GSC 为历史篇 `077`、`078`、`092`、`098`、`108`、`115`、`148`、`149`、`150`、`158` 按需抽查请求编入索引（若 sitemap 抓取转绿则无需逐条手工点）。
 
 ## 内容待补
 
