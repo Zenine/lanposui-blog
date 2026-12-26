@@ -1,9 +1,17 @@
 # CHANGELOG
 
+## 2026-12-26
+
+- 部署后改用本次构建的 sitemap 推送 IndexNow，并给请求加 15 秒超时（`deploy.yml`、`ping-indexnow.mjs`）。
+
 ## 2026-12-22
 
 - 同步母本规范 8 篇已发文章的 CommonMark 中文标点加粗边界写法，确保全平台 Markdown 解析兼容。
 - 升级 `077`、`078`、`090`、`092` 四篇已发文章的临床实证案例与脱敏口径，接入部署后 IndexNow 自动推送（43 条 URL 返回 `HTTP 202`），并在 `TODO.md` 登记 Search Console / Bing 后台登录核验项。
+
+## 2026-12-20
+
+- 改写 README 的博客介绍，将 TODO 中的维护决定分入项目规则和归档。
 
 ## 2026-12-08
 

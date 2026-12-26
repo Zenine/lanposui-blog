@@ -5,7 +5,7 @@
  * 用法：
  *   node scripts/ping-indexnow.mjs              # 从线上 sitemap-index.xml 抓取并提交
  *   node scripts/ping-indexnow.mjs --dry-run    # 仅解析并打印待提交 payload，不发送 POST
- *   node scripts/ping-indexnow.mjs --from-dist --dry-run  # 从本地 dist/sitemap-*.xml 验证
+ *   node scripts/ping-indexnow.mjs --from-dist  # 从本地 dist/sitemap-*.xml 取清单（部署流程用），可加 --dry-run
  */
 
 import fs from 'node:fs/promises';
@@ -18,6 +18,7 @@ const KEY_LOCATION = `${BASE_URL}/${INDEXNOW_KEY}.txt`;
 const SITEMAP_INDEX_URL = `${BASE_URL}/sitemap-index.xml`;
 const INDEXNOW_ENDPOINT = 'https://api.indexnow.org/indexnow';
 const MAX_URLS_PER_BATCH = 10000;
+const REQUEST_TIMEOUT_MS = 15000;
 
 const args = new Set(process.argv.slice(2));
 const dryRun = args.has('--dry-run');
@@ -36,6 +37,7 @@ function extractLocs(xml) {
 async function fetchText(url) {
   const res = await fetch(url, {
     headers: { 'User-Agent': 'lanposui-blog-indexnow/1.0' },
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   });
   if (!res.ok) {
     throw new Error(`GET ${url} 失败：HTTP ${res.status}`);
@@ -135,6 +137,7 @@ async function main() {
       method: 'POST',
       headers: { 'Content-Type': 'application/json; charset=utf-8' },
       body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
 
     const body = await res.text();

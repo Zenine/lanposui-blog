@@ -32,6 +32,15 @@ jobs:
         with:
           build-cmd: npm test
 
+      # 留给部署后的 IndexNow 推送用，不从线上抓，免得拿到旧版网址清单
+      - name: Keep sitemap for IndexNow
+        uses: actions/upload-artifact@v7
+        with:
+          name: sitemap
+          path: dist/sitemap-*.xml
+          if-no-files-found: error
+          retention-days: 1
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
@@ -48,6 +57,14 @@ jobs:
         with:
           sparse-checkout: scripts
 
+      - name: Download sitemap of this build
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: sitemap
+          path: dist
+
       - name: Notify IndexNow search engines
         continue-on-error: true
-        run: node scripts/ping-indexnow.mjs
+        timeout-minutes: 3
+        run: node scripts/ping-indexnow.mjs --from-dist
