@@ -16,6 +16,21 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    issue: 179,
+    title: "“大睡理论”火了，医疗行业也能躺着等新模型吗？",
+    href: "/articles/great-sleep-medical-guidelines/",
+    date: "2026-12-27",
+    publishAt: "2026-12-27T20:00:00+08:00",
+    category: "AI 与工程",
+    categorySlug: "ai-engineering",
+    collection: "医疗 AI",
+    collectionSlug: "medical-ai",
+    description: "科技圈都在刷“大睡理论”，软件开发卡壳了先睡一觉，等新模型发布顺手就能跑通。如今梅奥诊所的 AI 光看普通心电图就能提前揪出极易漏诊的射血分数偏低，那医疗行业能不能也这么干，躺着等更强的模型换掉医院沿用多年的评分表和诊疗指南？",
+    tags: ["医疗AI", "大睡理论", "临床指南", "诊疗规范", "责任边界"],
+    cover: "/images/179-clinical-rules-floor-liability-cover.webp",
+    wechat: "https://mp.weixin.qq.com/s/bVnICe4rD5lkoXTGYkYsPQ",
+  },
+  {
     issue: 178,
     title: "“大睡理论”照进现实：宇树等来东风，医疗软件谁在清零？",
     href: "/articles/great-sleep-unitree-medical-software/",
