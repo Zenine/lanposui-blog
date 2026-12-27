@@ -49,7 +49,7 @@
 - 新增或修改文章要同时维护 Markdown（`src/content/articles/`）和 `src/data/posts.ts` 双份数据；`cover` 路径前缀两处不同（md 用 `/lanposui-blog/images/...`，posts.ts 用 `/images/...`）。文章修订可加 frontmatter `updated: "YYYY-MM-DD"`。
   - **`date`、`publishAt`、`wechat` 同属双源字段，改一处必须改两处**。md frontmatter 决定文章页正文渲染，`posts.ts` 决定首页 / 列表 / 分类 / RSS / **JSON-LD 结构化数据**；只改 md 会产出缺结构化数据的半残页面（2026-08-06 第 005 期事故，`npm test` 报 `missing "name":"ZENINEXU"`）。
   - 调整发布时间后应立即跑一次 `npm test`，确认双源一致性和构建通过。
-- **文章 slug 不带期号前缀**（2026-08-25 起），用纯语义英文短横线命名，如 `medical-ai-benchmark`。**改动或新增 slug 时，旧路径必须在 `astro.config.mjs` 的 `redirects` 里登记**，否则已发出的公众号链接和站外索引会 404；`writing-craft` 侧引用旧期号 slug 时同理，`scripts/check-content-consistency.mjs` 会把未登记的跨库 slug 报为警告。
+- **文章 slug 不带期号前缀**（2026-08-25 起），用纯语义英文短横线命名，如 `medical-ai-benchmark`；**前台页面亦不展示 `NO.xxx` 期号**（2026-12-27 定，`issue` 仅留作 Markdown frontmatter 与 `src/data/posts.ts` 的跨库母本对账字段，避免向读者暴露跳跃的内部草稿编号）。**改动或新增 slug 时，旧路径必须在 `astro.config.mjs` 的 `redirects` 里登记**，否则已发出的公众号链接和站外索引会 404；`writing-craft` 侧引用旧期号 slug 时同理，`scripts/check-content-consistency.mjs` 会把未登记的跨库 slug 报为警告。
 - 每次新发布文章后，收尾必须更新搜索引擎提交状态：确认 sitemap 已包含新文章 URL，部署后在 Google Search Console 提交或刷新 `https://zenine.github.io/lanposui-blog/sitemap-index.xml`（必要时直接提交 `https://zenine.github.io/lanposui-blog/sitemap-0.xml`），并用“网址检查”请求新文章 URL 编入索引；若 Bing 站长工具已启用，也同步提交 sitemap。
 - 图片超过约 150KB 先转 WebP（封面按 1.82 宽高比出图），转换命令见 `docs/maintenance.md`；正文图片构建期自动懒加载，不需要手写属性。
 - 结构化数据作者实体统一为 `ZENINEXU`（`src/data/blog.ts` 的 `site.author`）；文章正文里作者的原文自称（如"Azen"）属于素材原文，**不得改写**。

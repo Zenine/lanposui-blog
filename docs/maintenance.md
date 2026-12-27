@@ -120,7 +120,7 @@ http://localhost:4321/lanposui-blog/
    ---
    ```
 
-   `cover` 和 `wechat` 可选。公众号原文链接暂时没有时，可以不写 `wechat`，并在 `TODO.md` 留下待补事项。
+   `cover` 和 `wechat` 可选。公众号原文链接暂时没有时，可以不写 `wechat`，并在 `TODO.md` 留下待补事项。`issue` 仅作与 `writing-craft` 母本的内部对账标识，前台页面不渲染期号。
 
    文章修订后可加可选字段 `updated: "YYYY-MM-DD"`，会输出到结构化数据的 `dateModified`。
 

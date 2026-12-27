@@ -23,6 +23,12 @@ for (const page of pages) {
   assertExcludes(html, ">001<", page);
   assertExcludes(html, ">002<", page);
   assertExcludes(html, `>${["旧", "文"].join("")}<`, page);
+  assertExcludes(html, "issue-badge", page);
+  assertExcludes(html, "post-issue", page);
+  assertExcludes(html, "rail-issue", page);
+  if (/\bNO\.\d{3}\b/.test(html)) {
+    throw new Error(`${page} should not expose internal draft issue numbers (NO.xxx)`);
+  }
 }
 
 const requiredFiles = [
@@ -250,6 +256,10 @@ for (const dir of articleDirs) {
   assertIncludes(article, 'class="heading-anchor"', `article ${dir.name}`);
   assertIncludes(article, `/lanposui-blog/og/${dir.name}.png`, `article ${dir.name}`);
   readFileSync(join(root, "dist", "og", `${dir.name}.png`));
+  const mastheadMatch = article.match(/<header class="article-masthead"[\s\S]*?<\/header>/);
+  if (mastheadMatch && /\bNO\.\d{3}\b/.test(mastheadMatch[0])) {
+    throw new Error(`article ${dir.name} masthead should not expose internal issue number`);
+  }
   const proseMatch = article.match(/<div class="prose"[^>]*>([\s\S]*?)<\/div>\s*(?:<nav class="toc"|<\/div>)/);
   if (proseMatch) {
     const proseWithoutCode = proseMatch[1]

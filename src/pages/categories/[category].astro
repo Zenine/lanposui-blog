@@ -10,8 +10,6 @@ export function getStaticPaths() {
 }
 
 const { category } = Astro.props;
-const formatIssue = (issue: number) =>
-  issue > 0 && issue < 1000 ? `NO.${String(issue).padStart(3, "0")}` : "ARCHIVE";
 const base = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
@@ -33,7 +31,6 @@ const withBase = (path: string) => `${base}${path.replace(/^\/+/, "")}`;
         <a class="row" href={withBase(post.href)} data-publish-at={publishInstant(post)}>
           <div class="row-copy">
             <div class="row-eyebrow">
-              <span class="issue-badge">{formatIssue(post.issue)}</span>
               <span class="row-tax">{post.collection}</span>
             </div>
             <strong>{post.title}</strong>

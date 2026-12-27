@@ -10,10 +10,6 @@ const date = new Date(frontmatter.date).toLocaleDateString("zh-CN", {
   month: "long",
   day: "numeric",
 });
-const issueLabel =
-  Number(frontmatter.issue) > 0 && Number(frontmatter.issue) < 1000
-    ? `NO.${String(frontmatter.issue).padStart(3, "0")}`
-    : "ARCHIVE";
 const currentPost = sortedPosts.find(post => post.title === title);
 const relatedPosts = currentPost ? getRelatedPosts(currentPost) : [];
 const body = typeof Astro.props.body === "string" ? Astro.props.body : "";
@@ -84,7 +80,7 @@ const breadcrumbLd = currentPost
         <div class:list={["masthead-inner", frontmatter.cover && "has-cover"]}>
           <div class="masthead-copy">
             <div class="hero-eyebrow">
-              <p class="kicker kicker-light">{issueLabel} · {frontmatter.category}</p>
+              <p class="kicker kicker-light">{frontmatter.category}</p>
               {currentPost?.collection && (
                 <a class="collection-pill" href={withBase(`collections/${currentPost.collectionSlug}/`)}>
                   {currentPost.collection}

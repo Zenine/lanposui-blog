@@ -9,8 +9,6 @@ for (const post of posts) {
   byYear.set(year, [...(byYear.get(year) ?? []), post]);
 }
 const years = [...byYear.entries()];
-const formatIssue = (issue: number) =>
-  issue > 0 && issue < 1000 ? `NO.${String(issue).padStart(3, "0")}` : "ARCHIVE";
 
 const base = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
@@ -47,7 +45,6 @@ const withBase = (path: string) => `${base}${path.replace(/^\/+/, "")}`;
               )}
               <div class="row-copy">
                 <div class="row-eyebrow">
-                  <span class="issue-badge">{formatIssue(post.issue)}</span>
                   <span class="row-tax">{post.category} · {post.collection}</span>
                 </div>
                 <strong>{post.title}</strong>

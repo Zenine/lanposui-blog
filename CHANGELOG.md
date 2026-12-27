@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-27
+
+- 移除首页、文章列表、分类、合集与文章页扉页的 `NO.xxx` 期号展示，`issue` 仅保留为跨库对账元数据并补产物断言。
+
 ## 2026-12-26
 
 - 部署后改用本次构建的 sitemap 推送 IndexNow，并给请求加 15 秒超时（`deploy.yml`、`ping-indexnow.mjs`）。
