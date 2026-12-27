@@ -154,12 +154,12 @@ const siteLd = {
         {indexPosts.map((post) => (
           <li data-publish-at={publishInstant(post)}>
             <a href={withBase(post.href)}>
+              <time class="post-date mono" datetime={post.date}>{post.date}</time>
               <span class="post-main">
                 <strong>{post.title}</strong>
                 <em class="post-sub">{post.collection}</em>
               </span>
               <span class="post-cat">{post.category}</span>
-              <time datetime={post.date}>{post.date}</time>
             </a>
           </li>
         ))}
@@ -601,7 +601,7 @@ const siteLd = {
   .post-list a {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto 6.6rem;
+    grid-template-columns: 6.4rem minmax(0, 1fr) auto;
     gap: 0.5rem 1.3rem;
     align-items: baseline;
     padding: 1.12rem 0.7rem;
@@ -667,10 +667,13 @@ const siteLd = {
     white-space: nowrap;
   }
 
-  .post-list time {
-    color: var(--muted);
-    font-size: 0.8rem;
-    text-align: right;
+  .post-list .post-date {
+    color: var(--blue);
+    font-size: 0.79rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-align: left;
+    white-space: nowrap;
   }
 
   /* ── 无间隙建筑分类格栅（悬停整格电光蓝反色） ── */
@@ -905,20 +908,21 @@ const siteLd = {
       padding: 0.95rem 0.3rem;
     }
 
-    .post-main {
-      grid-column: 1 / -1;
+    .post-list .post-date {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: center;
     }
 
     .post-cat {
-      grid-column: 1;
-      justify-self: start;
-      margin-top: 0.15rem;
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: end;
+      margin-top: 0;
     }
 
-    .post-list time {
-      grid-column: 2;
-      align-self: center;
-      margin-top: 0.15rem;
+    .post-main {
+      grid-column: 1 / -1;
     }
   }
 </style>
