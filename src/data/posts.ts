@@ -16,6 +16,21 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    issue: 185,
+    title: "2027，当 AI 把砍柴的副本直接跳过了",
+    href: "/articles/2027-ai-bypassed-woodchopping/",
+    date: "2027-01-01",
+    publishAt: "2027-01-01T20:48:00+08:00",
+    category: "创作与职业",
+    categorySlug: "creation-career",
+    collection: "砍柴与放羊",
+    collectionSlug: "chopping-herding",
+    description: "昨晚十一点，我在朋友圈敲了三行括号代替年终总结，配了张大肥鱼奔向 2027 蘑菇云的图。当苦练十年的砍柴老副本被 AI 直接跳过，我也跟表情包里的奥特曼一样瘫在椅子上看核爆了。",
+    tags: ["AI", "2027元旦", "砍柴与放羊", "跨年随笔", "版本退环境"],
+    cover: "/images/185-bypassing-chopping-dungeon-cover.webp",
+    wechat: "https://mp.weixin.qq.com/s/ee1tL0HDtywK-_mmKbsL4w",
+  },
+  {
     issue: 179,
     title: "“大睡理论”火了，医疗行业也能躺着等新模型吗？",
     href: "/articles/great-sleep-medical-guidelines/",
