@@ -71,6 +71,7 @@ const breadcrumbLd = currentPost
   pageClass="article-page dark-masthead"
   image={pageImage}
   type="article"
+  searchable={!currentPost || publishInstant(currentPost) <= Date.now()}
 >
   {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   {breadcrumbLd && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />}

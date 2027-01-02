@@ -2,6 +2,7 @@
 
 ## 2027-01-02
 
+- 未到发布时间的文章不再进站点地图、IndexNow 推送和站内搜索，补产物断言（`publishing.mjs`、`astro.config.mjs`、`PostLayout.astro`）。
 - 同步第 180 期《AI 写病历白送了，大医院的老 HIS 也会沦为赠品吗？》正文、封面与两张信息图（`ai-scribe-free-hospital-his-giveaway.md`、`posts.ts`）。
 - 首页大字与默认描述改为“医疗 AI 进医院之后的账”，新增关于页和导航入口（`about.astro`、`blog.ts`），补产物断言。
 - 修复手机端公众号二维码弹层超出屏幕右侧（`BaseLayout.astro`）。

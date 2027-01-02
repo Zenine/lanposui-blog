@@ -10,6 +10,13 @@ export function isPublishedPost(post, now = new Date()) {
   return publishInstant(post) <= now.getTime();
 }
 
+// 未到发布时间的文章页不进站点地图；其余页面照常
+export function isSitemapPage(pageUrl, posts, now = new Date()) {
+  const path = new URL(pageUrl).pathname;
+  const post = posts.find(item => path.endsWith(item.href));
+  return !post || isPublishedPost(post, now);
+}
+
 export function publishInstant(post) {
   const publishAt = post.publishAt ?? `${post.date}T00:00:00+08:00`;
   const timestamp = Date.parse(publishAt);

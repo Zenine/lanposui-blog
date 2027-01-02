@@ -8,6 +8,8 @@ import remarkCjkFriendly from 'remark-cjk-friendly';
 import rehypeSlug from 'rehype-slug';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import { imageSize } from 'image-size';
+import { posts } from './src/data/posts.ts';
+import { isSitemapPage } from './src/data/publishing.mjs';
 
 const base = '/lanposui-blog';
 
@@ -58,7 +60,8 @@ export default defineConfig({
     '/articles/149-cordis-context-ledger/': `${base}/articles/cordis-context-ledger/`,
     '/articles/150-cordis-boundary-safety/': `${base}/articles/cordis-boundary-safety/`,
   },
-  integrations: [sitemap()],
+  // 构建时未到发布时间的文章不进 sitemap，IndexNow 推送读的也是这份清单
+  integrations: [sitemap({ filter: page => isSitemapPage(page, posts) })],
   markdown: {
     shikiConfig: {
       themes: {

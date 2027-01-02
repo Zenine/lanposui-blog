@@ -8,6 +8,7 @@ const {
   pageClass = "",
   image = "/images/002-chopping-vs-herding-cover.webp",
   type = "website",
+  searchable = true,
 } = Astro.props;
 
 const siteTitle = title === "蓝破碎半圆" ? title : `${title} | 蓝破碎半圆`;
@@ -100,7 +101,7 @@ const navItems = [
     <slot name="head" />
     <title>{siteTitle}</title>
   </head>
-  <body class={pageClass}>
+  <body class={pageClass} data-pagefind-ignore={searchable ? undefined : "all"}>
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href={base}>

@@ -1,5 +1,7 @@
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { posts } from "../src/data/posts.ts";
+import { publishInstant } from "../src/data/publishing.mjs";
 
 const root = new URL("..", import.meta.url).pathname;
 
@@ -42,6 +44,21 @@ const requiredFiles = [
 
 for (const file of requiredFiles) {
   readFileSync(file, "utf8");
+}
+
+// 定时文章:构建时未到发布时间的不进 sitemap(IndexNow 推送同源),也不进站内搜索;已发布的必须在
+const sitemapFile = join(root, "dist", "sitemap-0.xml");
+const sitemapXml = readFileSync(sitemapFile, "utf8");
+const builtAt = statSync(sitemapFile).mtimeMs;
+for (const post of posts) {
+  const html = readFileSync(join(root, "dist", post.href, "index.html"), "utf8");
+  if (publishInstant(post) > builtAt) {
+    assertExcludes(sitemapXml, `${post.href}</loc>`, `sitemap (scheduled ${post.href})`);
+    assertIncludes(html, 'data-pagefind-ignore="all"', post.href);
+  } else {
+    assertIncludes(sitemapXml, `${post.href}</loc>`, `sitemap (published ${post.href})`);
+    assertExcludes(html, 'data-pagefind-ignore="all"', post.href);
+  }
 }
 
 const home = readFileSync(join(root, "dist", "index.html"), "utf8");
