@@ -2,6 +2,8 @@
 
 `蓝破碎半圆` 是 ZENINEXU 的笔记及博客。
 
+医疗 AI 进医院之后的账：谁付钱，谁签字，谁担责。
+
 在破碎信息里，留下判断的现场。
 
 线上阅读：https://zenine.github.io/lanposui-blog/
@@ -26,6 +28,7 @@
 - 全部文章：https://zenine.github.io/lanposui-blog/articles/
 - 分类阅读：https://zenine.github.io/lanposui-blog/categories/
 - 合集阅读：https://zenine.github.io/lanposui-blog/collections/
+- 关于：https://zenine.github.io/lanposui-blog/about/
 - 站内检索：https://zenine.github.io/lanposui-blog/search/
 - RSS：https://zenine.github.io/lanposui-blog/rss.xml
 - GitHub：https://github.com/Zenine

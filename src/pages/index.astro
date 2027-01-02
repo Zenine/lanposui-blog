@@ -88,9 +88,9 @@ const siteLd = {
             <line x1="6" y1="100" x2="194" y2="100" stroke="var(--stage-line)" stroke-width="0.9" />
           </svg>
           <p class="kicker kicker-light">AI 时代技术决策者的判断笔记</p>
-          <h1>在破碎信息里，<br />留下判断的现场。</h1>
+          <h1>{site.tagline[0]}<br />{site.tagline[1]}</h1>
           <p class="lead">
-            这里不追逐更响的观点，只保存问题发生时的依据、边界、选择和代价。
+            在破碎信息里，留下判断的现场：问题发生时的依据、边界、选择和代价。
           </p>
           <div class="hero-actions" aria-label="首页快捷入口">
             <a class="btn-primary" href={withBase("articles/")}>阅读全部文章 →</a>
@@ -337,8 +337,8 @@ const siteLd = {
 
   h1 {
     margin: 0.8rem 0 0;
-    font-size: clamp(2.3rem, 4.3vw, 3.6rem);
-    line-height: 1.18;
+    font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+    line-height: 1.3;
     letter-spacing: -0.02em;
     color: var(--stage-ink);
   }

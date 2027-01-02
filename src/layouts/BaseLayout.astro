@@ -1,9 +1,10 @@
 ---
 import { ClientRouter } from "astro:transitions";
+import { site } from "../data/blog";
 
 const {
   title = "蓝破碎半圆",
-  description = "一个 AI 时代技术决策者的判断笔记。",
+  description = site.description,
   pageClass = "",
   image = "/images/002-chopping-vs-herding-cover.webp",
   type = "website",
@@ -24,6 +25,7 @@ const navItems = [
   { href: "categories/", label: "分类", key: "categories" },
   { href: "collections/", label: "合集", key: "collections" },
   { href: "search/", label: "检索", key: "search" },
+  { href: "about/", label: "关于", key: "about" },
 ];
 ---
 
@@ -179,6 +181,7 @@ const navItems = [
           <a href={withBase("categories/")}>分类</a>
           <a href={withBase("collections/")}>合集</a>
           <a href={withBase("search/")}>检索</a>
+          <a href={withBase("about/")}>关于</a>
           <a href={withBase("rss.xml")}>RSS</a>
           <a href="https://github.com/Zenine" rel="me noopener">GitHub</a>
         </nav>
@@ -927,6 +930,7 @@ const navItems = [
     .site-header nav {
       flex-wrap: wrap;
       gap: 0.2rem;
+      position: relative;
       margin-left: -0.5rem;
     }
 
@@ -944,14 +948,13 @@ const navItems = [
       text-align: left;
     }
 
-    .wechat-qr {
-      right: auto;
-      left: 0;
+    /* 手机上二维码贴整条导航的右缘展开，不随“公众号”按钮的位置跑出屏幕 */
+    .wechat-nav {
+      position: static;
     }
 
     .wechat-qr::before {
-      right: auto;
-      left: 1.2rem;
+      display: none;
     }
   }
 </style>

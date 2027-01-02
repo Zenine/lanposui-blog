@@ -1,0 +1,128 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { allPosts, site } from "../data/blog";
+
+const base = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const withBase = (path: string) => `${base}${path.replace(/^\/+/, "")}`;
+
+// 第一次来的读者先看这三篇；标题取自 posts.ts
+const starters = [
+  { href: "/articles/medical-ai-hospital-budget/", why: "医院为什么迟迟不掏钱" },
+  { href: "/articles/medical-llm-no-moat-his/", why: "模型可以换，医院里什么换不动" },
+  { href: "/articles/his-vendor-ai-second-hospital/", why: "换到厂商的位置，再算一遍" },
+].map(item => {
+  const post = allPosts.find(candidate => candidate.href === item.href);
+  if (!post) throw new Error(`about page starter not found: ${item.href}`);
+  return { ...item, title: post.title };
+});
+---
+
+<BaseLayout title="关于">
+  <main class="wrap about-page">
+    <header>
+      <p class="kicker">About</p>
+      <h1>{site.tagline[0]}<br />{site.tagline[1]}</h1>
+    </header>
+
+    <section>
+      <h2>这里写什么</h2>
+      <p>主要写医疗 AI 怎么在医院里落地：医院为什么愿意买，厂商靠什么挣钱，医生凭什么敢签字。</p>
+      <p>也写 AI 怎么改变企业和个人的工作。写法是一样的：当时知道什么，不知道什么，为什么这样判断。</p>
+    </section>
+
+    <section>
+      <h2>第一次来，先读这三篇</h2>
+      <ol class="starters">
+        {starters.map(item => (
+          <li>
+            <a href={withBase(item.href)}>
+              <strong>{item.title}</strong>
+              <span>{item.why}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section>
+      <h2>谁在写</h2>
+      <p>我在医疗信息化和医疗 AI 一线工作了十年。写过算法，带过研发，也要把技术方案讲给客户和管理者听。</p>
+      <p>号名的来历，写在<a href={withBase("articles/lanposui-banyuan/")}>发刊词</a>里。</p>
+    </section>
+
+    <section>
+      <h2>找到我</h2>
+      <p>同行交流、约稿、行业访谈或架构咨询，写信到 <a href="mailto:lanposui@gmail.com">lanposui@gmail.com</a>，请注明来意。</p>
+      <p>新文章先发在公众号「蓝破碎半圆」，页脚有二维码；也可以<a href={withBase("rss.xml")}>订阅 RSS</a>。</p>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .about-page {
+    max-width: 760px;
+    padding-top: 3.4rem;
+    padding-bottom: 4.5rem;
+  }
+
+  h1 {
+    margin: 0.7rem 0 0;
+    font-size: clamp(1.55rem, 4.4vw, 2.5rem);
+    line-height: 1.32;
+  }
+
+  section {
+    margin-top: 2.6rem;
+    padding-top: 1.3rem;
+    border-top: 1px solid var(--line);
+  }
+
+  h2 {
+    margin: 0 0 0.8rem;
+    font-size: 1.3rem;
+    line-height: 1.35;
+  }
+
+  p:not(.kicker) {
+    margin: 0.6rem 0 0;
+    color: var(--ink-soft);
+    font-size: 1.02rem;
+    line-height: 1.85;
+    text-wrap: pretty;
+  }
+
+  .starters {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .starters a {
+    display: block;
+    padding: 0.95rem 0.7rem;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    transition: background-color 150ms ease;
+  }
+
+  .starters a:hover {
+    background: var(--blue-soft);
+  }
+
+  .starters strong {
+    display: block;
+    font-size: 1.04rem;
+    line-height: 1.5;
+  }
+
+  .starters a:hover strong {
+    color: var(--blue);
+  }
+
+  .starters span {
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+</style>

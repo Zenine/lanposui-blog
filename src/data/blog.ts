@@ -7,7 +7,9 @@ export { publishInstant };
 
 export const site = {
   title: "蓝破碎半圆",
-  description: "一个 AI 时代技术决策者的判断笔记。",
+  // 对外一句话定位：首页大字、关于页和默认 meta 描述共用
+  tagline: ["医疗 AI 进医院之后的账：", "谁付钱，谁签字，谁担责。"],
+  description: "医疗 AI 进医院之后的账：谁付钱，谁签字，谁担责。",
   url: "https://zenine.github.io/lanposui-blog",
   author: "ZENINEXU",
 };

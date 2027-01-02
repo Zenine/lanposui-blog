@@ -9,6 +9,7 @@ const pages = [
   join(root, "dist", "categories", "index.html"),
   join(root, "dist", "collections", "index.html"),
   join(root, "dist", "search", "index.html"),
+  join(root, "dist", "about", "index.html"),
 ];
 
 for (const page of pages) {
@@ -47,6 +48,19 @@ const home = readFileSync(join(root, "dist", "index.html"), "utf8");
 assertIncludes(home, "按分类阅读", "home");
 assertIncludes(home, "继续读相关判断", "home");
 assertIncludes(home, 'rel="canonical"', "home");
+
+// 对外定位:首页大字、meta 描述与关于页用同一句话,每页都能走到关于页
+const tagline = ["医疗 AI 进医院之后的账：", "谁付钱，谁签字，谁担责。"];
+const about = readFileSync(join(root, "dist", "about", "index.html"), "utf8");
+for (const [html, label] of [[home, "home"], [about, "about"]]) {
+  const h1 = (html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? "").replace(/<[^>]+>/g, "");
+  for (const part of tagline) assertIncludes(h1, part, `${label} h1 tagline`);
+  assertIncludes(html, `<meta name="description" content="${tagline.join("")}`, `${label} meta description`);
+}
+assertIncludes(about, "mailto:lanposui@gmail.com", "about contact");
+for (const page of pages) {
+  assertIncludes(readFileSync(page, "utf8"), 'href="/lanposui-blog/about/"', page);
+}
 
 const search = readFileSync(join(root, "dist", "search", "index.html"), "utf8");
 assertIncludes(search, "new PagefindUI(", "search page");

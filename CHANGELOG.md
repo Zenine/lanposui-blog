@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2027-01-02
+
+- 首页大字与默认描述改为“医疗 AI 进医院之后的账”，新增关于页和导航入口（`about.astro`、`blog.ts`），补产物断言。
+- 修复手机端公众号二维码弹层超出屏幕右侧（`BaseLayout.astro`）。
+
 ## 2026-12-27
 
 - 同步第 179 期《“大睡理论”火了，医疗行业也能躺着等新模型吗？》正文、封面与证据卡（`great-sleep-medical-guidelines.md`、`posts.ts`）。
